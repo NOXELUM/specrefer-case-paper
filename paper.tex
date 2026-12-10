@@ -21,9 +21,9 @@
 
 % Ten tac gia viet khong dau (nhu mau cua cuoc thi). Dien email that.
 \author{
-Van Khanh Khuyen, Bui Hai Dang, Phan Minh Tam, and Nguyen The Hoang\IEEEauthorrefmark{1}\\
+Vang Khanh Khuyen, Bui Hai Dang, Minh Tam Phan\IEEEauthorrefmark{1}, and Hoang Nguyen-The\IEEEauthorrefmark{1}\\
 FPT University, Ho Chi Minh Campus, Vietnam\\
-\{email1, email2\}@fpt.edu.vn, and \{mentor1, mentor2\}@fe.edu.vn}
+\{KhuyenVKSE200481, email2\}@fpt.edu.vn, and \{tampm, hoangnt20\}@fe.edu.vn}
 % \IEEEauthorrefmark{1} danh dau mentor: chinh lai cho dung mau.
 
 \maketitle
@@ -42,14 +42,34 @@ specification repository, coding agents, traceability links, change impact analy
 \end{IEEEkeywords}
 
 \section{Introduction}
-% Theo huong dan: tong quan hien trang -> chu de cu the -> cau hoi nghien cuu.
-% Nguon: de cuong muc 1.1, 1.2. RUT GON manh (de cuong 11 trang, bai < 10 trang).
-% Cuoi muc: neu RQ1-RQ3 va cac dong gop (C1 phuong phap, C2 prototype, C3 thuc nghiem).
-TODO
+\label{sec:intro}
+
+Coding agents, which are large language model (LLM)-based systems that autonomously plan, modify, and test code across a repository~\cite{gloaguen2026agentsmd,agarwal2026sdd}, are rapidly reshaping software engineering. As implementation becomes increasingly automated, engineering effort is shifting toward expressing, curating, and verifying requirements~\cite{breaux2026genai}. Spec-driven development (SDD) addresses this shift by placing explicit natural-language specifications at the center of software development to communicate intent and guide coding agents~\cite{agarwal2026sdd,diaz2026sdd}; a recent empirical study already identified specification files in over 73,000 public GitHub repositories~\cite{agarwal2026sdd}. In practice, however, a specification is rarely contained in a single document. Teams decompose specifications across multiple specification artifacts, including requirements, use cases, business rules, and API contracts~\cite{agarwal2026sdd,chen2026tracedev}. Because a development task often depends on related artifacts that are not explicitly named in the user prompt, overlooking these dependencies can lead to incomplete implementations, while modifying one specification risks specification decay (specifications drifting out of sync with related artifacts and code) when affected documents are missed~\cite{breaux2026genai,agarwal2026sdd}.
+
+Currently, coding agents acquire repository context through iterative file searches and reads (e.g., via \texttt{grep}, \texttt{ls}, and \texttt{find}), which creates a difficult trade-off between coverage and cost~\cite{oskooei2026deepsearch}. Every tool output accumulates in the agent's trajectory (its interaction history across turns) and is re-transmitted in subsequent model inputs, where accumulated trajectory inputs can account for up to 99\% of token usage~\cite{xiao2026trajectory}. Simply trimming retrieved tokens does not reliably lower billed cost, because missing context can trigger additional searches and turns that offset local savings~\cite{weinberger2026token}. Static repository-level context files such as \texttt{AGENTS.md} likewise fail to improve task success consistently while increasing inference cost by over 20\% on average~\cite{gloaguen2026agentsmd}, and long-context models degrade when relevant details appear in the middle of long inputs~\cite{liu2024lost}. Even in read-only repository-level code question answering, deep agentic search achieved lower accuracy than semantic search (46.2\% compared with 65.2\%) at more than twice the cost per correct answer~\cite{oskooei2026deepsearch}, though those code-repository findings do not transfer directly to specification retrieval. It therefore remains unclear how coding agents can acquire complete task-time context from a specification repository without inflating trajectory cost or pulling in irrelevant text.
+
+Two adjacent research directions address parts of this challenge (detailed in Section~\ref{sec:related}), yet neither resolves it directly. First, structured and graph-based retrieval-augmented generation (RAG) methods organize corpora into trees or graphs~\cite{sarthi2024raptor,edge2024graphrag,wang2026graphskill}, but expanding from initial matches to neighboring nodes trades recall against precision by introducing irrelevant context~\cite{wu2026toporag,moore2026dotrag}, and automatically extracted relationships can introduce noise~\cite{zhuang2026linearrag}. Second, software traceability and change impact analysis methods establish explicit links between artifacts~\cite{aung2020traceability,chen2026tracedev,wei2026mdd}, but primarily target source code or generated system models rather than independently maintained natural-language specification repositories, and inaccurate links can degrade downstream quality~\cite{chen2026tracedev}. However, it remains unclear how specification artifacts can be explicitly connected and maintained so that coding agents can both acquire complete task-time context at controlled cost and identify affected documents during change impact analysis.
+
+To address this gap, we propose \textsc{SpecRefer}, a method for organizing and maintaining specification repositories for coding agents. \textsc{SpecRefer} combines three components: (1) a flat metadata index (\texttt{INDEX.md}) containing file paths, existing identifiers, and brief descriptions of artifact roles; (2) typed traceability links (\texttt{depends\_on}, \texttt{depended\_by}, and \texttt{related}) embedded within individual specification artifacts; and (3) role-specific retrieval rules that guide consumer agents (acquiring task-time context) and maintainer agents (performing change-impact identification after a specification changes). Links are authored and updated through AI-assisted, human-reviewed link maintenance under explicit rules. We evaluate \textsc{SpecRefer} on a real Markdown-based specification repository as exploratory evidence, excluding vector-based retrieval comparisons, document format conversion, code-quality evaluation, and automatic document modification. Specifically, we investigate three research questions:
+\begin{itemize}
+\item RQ1 (retrieval completeness and cost): Does \textsc{SpecRefer} help consumer agents retrieve task-relevant specification artifacts with lower context-related costs while maintaining answer correctness, compared with free repository exploration?
+\item RQ2 (component contribution): What are the individual and combined contributions of the flat metadata index and typed traceability links to retrieval completeness, answer correctness, and context-related costs?
+\item RQ3 (change-impact identification): Can \textsc{SpecRefer} help maintainer agents identify specification artifacts requiring review or modification after a specification change, and how many unnecessary candidates does it produce?
+\end{itemize}
+In addition to RQ1--RQ3, we characterize link-maintenance effort (the frequency of link updates and human revisions to AI-generated links) to assess the practical overhead of keeping relationships current.
+
+This paper makes three contributions:
+\begin{itemize}
+\item C1 (methodological): The design of \textsc{SpecRefer}, defining its flat metadata index, typed traceability links, role-specific retrieval rules, and AI-assisted, human-reviewed link maintenance rules (Section~\ref{sec:method}).
+\item C2 (implementation): A prototype that operationalizes \textsc{SpecRefer} on a real Markdown-based specification repository (Sections~\ref{sec:method} and~\ref{sec:setup}).
+\item C3 (empirical): Exploratory evidence comparing four experimental conditions on retrieval completeness, answer correctness, context-related costs, component contributions, change-impact identification, and link-maintenance effort (Sections~\ref{sec:setup} and~\ref{sec:discussion}).
+\end{itemize}
+The remainder of this paper reviews related work (Section~\ref{sec:related}), presents the \textsc{SpecRefer} method (Section~\ref{sec:method}), details the experimental setup (Section~\ref{sec:setup}), reports and discusses the results (Section~\ref{sec:discussion}), and concludes with limitations and future work (Section~\ref{sec:conclusion}).
 
 \input{related}
 
 \section{Method}
+\label{sec:method}
 \subsection{Overview of SpecRefer}
 % 3 thanh phan + quy tac bao tri link. Co the them 1 hinh tong quan.
 TODO
@@ -67,6 +87,7 @@ TODO
 TODO
 
 \section{Experimental Setup}
+\label{sec:setup}
 \subsection{Case Repository and Tasks}
 % Nguon dac ta, so tai lieu theo loai, so task, so kich ban thay doi,
 % cach lap reference set doc lap (lap truoc khi tao link).
@@ -80,6 +101,7 @@ TODO
 \input{discussion}
 
 \section{Conclusion}
+\label{sec:conclusion}
 % Tom tat phat hien chinh, goi y huong nghien cuu tiep (tach tung loai link,
 % so sanh voi vector retrieval, tu dong cap nhat tai lieu).
 TODO
