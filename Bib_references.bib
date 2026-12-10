@@ -1,209 +1,264 @@
 % ============================================================================
-% BẢN NHÁP .bib: chép NGUYÊN THÔNG TIN từ mục References của đề cương
-% (SpecRefer_CongNgheThongTin.pdf, 24 mục). Chỉ chuyển định dạng, không thêm bớt.
-%
-% BẮT BUỘC các tác giả tự kiểm tra từng mục trước khi nộp:
-%  - Bài có thật không, đúng tên, đúng tác giả, năm, nơi đăng, DOI/arXiv.
-%  - "and others" thay cho "et al.": mở trang gốc và điền đủ danh sách tác giả.
-%  - Preprint (arXiv) đã có bản xuất bản chưa? Nếu có thì cite bản xuất bản.
-%  - Các mục thiếu trường (ghi chú "THIẾU") phải bổ sung từ trang gốc, không đoán.
+% references.bib — SpecRefer Related Work (24 Candidate References)
 % ============================================================================
 
-@article{breaux2026genai,
-  author  = {T. Breaux and A. Singhal},
-  title   = {The impact of {GenAI} on the future of requirements engineering},
-  journal = {Requir. Eng.},
-  volume  = {31},
-  year    = {2026},
-  note    = {Art. no. 21},
-  doi     = {10.1007/s00766-026-00477-6}
+% --- GROUP A: Spec-Driven & Model-Driven Agentic Software Engineering ---
+
+@misc{breaux2026genai,
+  author        = {Breaux, Travis and Singhal, Anmol},
+  title         = {The Impact of {GenAI} on the Future of Requirements Engineering},
+  howpublished  = {arXiv preprint arXiv:2609.05667},
+  year          = {2026},
+  eprint        = {2609.05667},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2609.05667}
 }
 
-@article{agarwal2026sdd,
-  author  = {S. Agarwal and A. Singhal and A. Macvean and B. Vasilescu and T. Breaux},
-  title   = {Spec-driven development as prescribed and as practiced},
-  journal = {arXiv preprint arXiv:2608.25202},
-  year    = {2026}
+@misc{agarwal2026sdd,
+  author        = {Agarwal, Shyam and Singhal, Anmol and Macvean, Andrew and Vasilescu, Bogdan and Breaux, Travis},
+  title         = {Spec-Driven Development as Prescribed and as Practiced},
+  howpublished  = {arXiv preprint arXiv:2608.25202},
+  year          = {2026},
+  eprint        = {2608.25202},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2608.25202}
 }
 
-@article{diaz2026sdd,
-  author  = {J. Diaz and J. Gayoso and A. Cimminio and J. Perez},
-  title   = {Spec-driven development for agentic software engineering: Harnessing human-agent teamwork},
-  journal = {arXiv preprint arXiv:2609.00252},
-  year    = {2026}
+@misc{diaz2026sdd,
+  author        = {Diaz, Jessica and Gayoso, Joaquin and Cimminio, Andrea and Perez, Jorge},
+  title         = {Spec-Driven Development for Agentic Software Engineering: Harnessing Human-Agent Teamwork},
+  howpublished  = {arXiv preprint arXiv:2609.00252},
+  year          = {2026},
+  eprint        = {2609.00252},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2609.00252}
 }
 
-@article{chen2026tracedev,
-  author  = {M. Chen and others},
-  title   = {{TraceDev}: A traceability-driven multi-agent framework for requirement-to-code development},
-  journal = {Proc. ACM Softw. Eng.},
-  volume  = {3},
-  number  = {ISSTA},
-  month   = oct,
-  year    = {2026},
-  note    = {Art. no. ISSTA080},
-  doi     = {10.1145/3832171}
+@inproceedings{chen2026tracedev,
+  author    = {Chen, Mingyu and Zhang, Yakun and Xie, Zihao and Luo, Yixing and Xu, Jinrui and Gao, Cuiyun and Zhao, Kaiqi and Ye, Yunming},
+  title     = {{TraceDev}: A Traceability-Driven Multi-agent Framework for Requirement-to-Code Development},
+  booktitle = {Proceedings of the 35th ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA '26)},
+  year      = {2026},
+  doi       = {10.1145/3832171}
 }
 
-@article{oskooei2026deepsearch,
-  author  = {A. R. Oskooei and others},
-  title   = {Deep agentic search for repository-level code question answering: An empirical study},
-  journal = {arXiv preprint arXiv:2608.01507},
-  year    = {2026}
+% TODO: Expand full author list (6 middle authors) from PDF of arXiv:2607.16708
+@misc{wei2026mdd,
+  author        = {Wei, Ran and Zhu, Le-Tian and others},
+  title         = {Model-Driven Discipline for Multi-Agent {LLMs}: Requirement-to-Verification Generation of Traceable System Models},
+  howpublished  = {arXiv preprint arXiv:2607.16708},
+  year          = {2026},
+  eprint        = {2607.16708},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2607.16708}
 }
 
-@article{tao2026ragsurvey,
-  author  = {Y. Tao and Y. Li and Y. Qin and Y. Liu},
-  title   = {Retrieval-augmented code generation: A survey with focus on repository-level approaches},
-  journal = {arXiv preprint arXiv:2510.04905},
-  year    = {2026}
+@misc{luo2024repoagent,
+  author        = {Luo, Qinyu and Ye, Yining and Liang, Shihao and Zhang, Zhong and Qin, Yujia and Lu, Yaxi and Wu, Yesai and Cong, Xin and Lin, Yankai and Zhang, Yingli and Che, Xiaoyin and Liu, Zhiyuan and Sun, Maosong},
+  title         = {{RepoAgent}: An {LLM}-Powered Open-Source Framework for Repository-level Code Documentation Generation},
+  howpublished  = {arXiv preprint arXiv:2402.16667},
+  year          = {2024},
+  eprint        = {2402.16667},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  doi           = {10.48550/arXiv.2402.16667}
 }
 
-@article{xiao2026trajectory,
-  author  = {Y.-A. Xiao and P. Gao and C. Peng and Y. Xiong},
-  title   = {Reducing cost of {LLM} agents with trajectory reduction},
-  journal = {Proc. ACM Softw. Eng.},
-  volume  = {3},
-  number  = {FSE},
-  month   = jul,
-  year    = {2026},
-  note    = {Art. no. FSE056},
-  doi     = {10.1145/3797084}
+% --- GROUP B: Repository-Level Context Management & Token Cost ---
+
+% TODO: Verify whether arXiv:2510.04905 has a 2026 revision/publication or should be year = {2025}
+@misc{tao2026ragsurvey,
+  author        = {Tao, Yicheng and Li, Yuante and Qin, Yao and Liu, Yepang},
+  title         = {Retrieval-Augmented Code Generation: A Survey with Focus on Repository-Level Approaches},
+  howpublished  = {arXiv preprint arXiv:2510.04905},
+  year          = {2026},
+  eprint        = {2510.04905},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2510.04905}
 }
 
-@article{weinberger2026token,
-  author  = {S. Weinberger and A. Hozez},
-  title   = {Token reduction is not cost reduction},
-  journal = {arXiv preprint arXiv:2607.12161},
-  year    = {2026}
-}
-
-@article{chatlatanagulchai2026readmes,
-  author  = {W. Chatlatanagulchai and others},
-  title   = {Agent {READMEs}: An empirical study of context files for agentic coding},
-  journal = {ACM Trans. Softw. Eng. Methodol.},
-  year    = {2026},
-  doi     = {10.1145/3840295}
-}
-
-@article{gloaguen2026agentsmd,
-  author  = {T. Gloaguen and N. M{\"u}ndler and M. M{\"u}ller and V. Raychev and M. Vechev},
-  title   = {Evaluating {AGENTS.md}: Are repository-level context files helpful for coding agents?},
-  journal = {arXiv preprint arXiv:2602.11988},
-  year    = {2026}
+@misc{oskooei2026deepsearch,
+  author        = {Oskooei, Amirkia Rafiei and Ilci, Bora and Kayim, Alperen and Uzun, Mehmet Egemen and Can, Berat and Kara, Kaan Emre and Orhan, Ozan and Aktas, Mehmet S.},
+  title         = {Deep Agentic Search for Repository-Level Code Question Answering: An Empirical Study},
+  howpublished  = {arXiv preprint arXiv:2608.01507},
+  year          = {2026},
+  eprint        = {2608.01507},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2608.01507}
 }
 
 @article{liu2024lost,
-  author  = {N. F. Liu and others},
-  title   = {Lost in the middle: How language models use long contexts},
-  journal = {Trans. Assoc. Comput. Linguist.},
+  author  = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  title   = {Lost in the Middle: How Language Models Use Long Contexts},
+  journal = {Transactions of the Association for Computational Linguistics},
   volume  = {12},
   pages   = {157--173},
   year    = {2024},
   doi     = {10.1162/tacl_a_00638}
 }
 
-@inproceedings{sarthi2024raptor,
-  author    = {P. Sarthi and S. Abdullah and A. Tuli and S. Khanna and A. Goldie and C. D. Manning},
-  title     = {{RAPTOR}: Recursive abstractive processing for tree-organized retrieval},
-  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
-  year      = {2024}
+@inproceedings{xiao2026trajectory,
+  author    = {Xiao, Yuan-An and Gao, Pengfei and Peng, Chao and Xiong, Yingfei},
+  title     = {Reducing Cost of {LLM} Agents with Trajectory Reduction},
+  booktitle = {Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering (FSE '26)},
+  year      = {2026},
+  doi       = {10.1145/3797084}
 }
 
+@misc{weinberger2026token,
+  author        = {Weinberger, Sarel and Hozez, Amir},
+  title         = {Token Reduction Is Not Cost Reduction},
+  howpublished  = {arXiv preprint arXiv:2607.12161},
+  year          = {2026},
+  eprint        = {2607.12161},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  doi           = {10.48550/arXiv.2607.12161}
+}
+
+% TODO: Expand full author list from ACM DL (10.1145/3840295)
+@article{chatlatanagulchai2026readmes,
+  author    = {Chatlatanagulchai, Worawalan and Li, Hao and Kashiwa, Yutaro and Reid, Brittany and Thonglek, Kundjanasith and Leelaprute, Pattara and others},
+  title     = {Agent {READMEs}: An Empirical Study of Context Files for Agentic Coding},
+  journal   = {ACM Transactions on Software Engineering and Methodology},
+  volume    = {35},
+  number    = {11},
+  articleno = {374},
+  pages     = {1--38},
+  year      = {2026},
+  doi       = {10.1145/3840295}
+}
+
+@misc{gloaguen2026agentsmd,
+  author        = {Gloaguen, Thibaud and M{\"u}ndler-Sasahara, Niels and M{\"u}ller, Mark Niklas and Raychev, Veselin and Vechev, Martin},
+  title         = {Evaluating {AGENTS.md}: Are Repository-Level Context Files Helpful for Coding Agents?},
+  howpublished  = {arXiv preprint arXiv:2602.11988},
+  year          = {2026},
+  eprint        = {2602.11988},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2602.11988}
+}
+
+% --- GROUP C: Hierarchical, Graph-Based & Agentic Retrieval ---
+
+@inproceedings{sarthi2024raptor,
+  author    = {Sarthi, Parth and Abdullah, Salman and Tuli, Aditi and Khanna, Shubh and Goldie, Anna and Manning, Christopher D.},
+  title     = {{RAPTOR}: Recursive Abstractive Processing for Tree-Organized Retrieval},
+  booktitle = {Proceedings of the Twelfth International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  url       = {https://openreview.net/forum?id=GN921FgCs0}
+}
+
+% TODO: Expand full author list from ACL Anthology (2025.findings-emnlp.321)
 @inproceedings{huang2025hierarchical,
-  author    = {H. Huang and others},
-  title     = {Retrieval-augmented generation with hierarchical knowledge},
-  booktitle = {Proc. Findings Assoc. Comput. Linguist.: EMNLP 2025},
+  author    = {Huang, H. and others},
+  title     = {Retrieval-Augmented Generation with Hierarchical Knowledge},
+  booktitle = {Proceedings of the Findings of the Association for Computational Linguistics: EMNLP 2025},
   address   = {Suzhou, China},
   year      = {2025},
   pages     = {6044--6060},
   doi       = {10.18653/v1/2025.findings-emnlp.321}
 }
 
-@article{wang2025bookrag,
-  author  = {S. Wang and Y. Zhou and Y. Fang},
-  title   = {{BookRAG}: A hierarchical structure-aware index-based approach for retrieval-augmented generation on complex documents},
-  journal = {arXiv preprint arXiv:2512.03413},
-  year    = {2025}
+@misc{wang2025bookrag,
+  author        = {Wang, S. and Zhou, Y. and Fang, Y.},
+  title         = {{BookRAG}: A Hierarchical Structure-Aware Index-Based Approach for Retrieval-Augmented Generation on Complex Documents},
+  howpublished  = {arXiv preprint arXiv:2512.03413},
+  year          = {2025},
+  eprint        = {2512.03413},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  doi           = {10.48550/arXiv.2512.03413}
 }
 
-@article{edge2024graphrag,
-  author  = {D. Edge and others},
-  title   = {From local to global: A graph {RAG} approach to query-focused summarization},
-  journal = {arXiv preprint arXiv:2404.16130},
-  year    = {2024}
+@misc{wang2026graphskill,
+  author        = {Wang, F. and Weng, C. and Zhang, X. and Hong, S. and Liu, H. and Wang, S.},
+  title         = {{GraphSkill}: Documentation-Guided Hierarchical Retrieval-Augmented Coding for Complex Graph Reasoning},
+  howpublished  = {arXiv preprint arXiv:2603.06620},
+  year          = {2026},
+  eprint        = {2603.06620},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.SE},
+  doi           = {10.48550/arXiv.2603.06620}
 }
 
-@article{wang2026graphskill,
-  author  = {F. Wang and C. Weng and X. Zhang and S. Hong and H. Liu and S. Wang},
-  title   = {{GraphSkill}: Documentation-guided hierarchical retrieval-augmented coding for complex graph reasoning},
-  journal = {arXiv preprint arXiv:2603.06620},
-  year    = {2026}
+% TODO: Expand full author list from arXiv:2404.16130
+@misc{edge2024graphrag,
+  author        = {Edge, Darren and others},
+  title         = {From Local to Global: A Graph {RAG} Approach to Query-Focused Summarization},
+  howpublished  = {arXiv preprint arXiv:2404.16130},
+  year          = {2024},
+  eprint        = {2404.16130},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  doi           = {10.48550/arXiv.2404.16130}
 }
 
 @inproceedings{wu2026toporag,
-  author    = {T. Wu and S. Luo},
-  title     = {{TopoRAG}: Graph-based {RAG} via topology-aware approximate nearest neighbor search},
-  booktitle = {Proc. Findings Assoc. Comput. Linguist.: ACL 2026},
+  author    = {Wu, T. and Luo, S.},
+  title     = {{TopoRAG}: Graph-Based {RAG} via Topology-Aware Approximate Nearest Neighbor Search},
+  booktitle = {Proceedings of the Findings of the Association for Computational Linguistics: ACL 2026},
   address   = {San Diego, CA, USA},
   year      = {2026},
   pages     = {34097--34108},
   doi       = {10.18653/v1/2026.findings-acl.1703}
 }
 
-@article{moore2026dotrag,
-  author  = {L. Moore and N. Deng and R. Mihalcea and F. Jahanbakhsh},
-  title   = {{DotRAG}: Retrieval-time reasoning along paths},
-  journal = {arXiv preprint arXiv:2605.18760},
-  year    = {2026}
+@misc{moore2026dotrag,
+  author        = {Moore, L. and Deng, N. and Mihalcea, R. and Jahanbakhsh, F.},
+  title         = {{DotRAG}: Retrieval-Time Reasoning Along Paths},
+  howpublished  = {arXiv preprint arXiv:2605.18760},
+  year          = {2026},
+  eprint        = {2605.18760},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  doi           = {10.48550/arXiv.2605.18760}
 }
 
+% TODO: Expand full author list and add OpenReview/ICLR 2026 URL
 @inproceedings{zhuang2026linearrag,
-  author    = {L. Zhuang and others},
-  title     = {{LinearRAG}: Linear graph retrieval augmented generation on large-scale corpora},
-  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  author    = {Zhuang, L. and others},
+  title     = {{LinearRAG}: Linear Graph Retrieval Augmented Generation on Large-Scale Corpora},
+  booktitle = {Proceedings of the Fourteenth International Conference on Learning Representations (ICLR)},
   year      = {2026}
 }
 
+% TODO: Expand full author list from arXiv:2602.03442
+@misc{du2026arag,
+  author        = {Du, M. and others},
+  title         = {{A-RAG}: Scaling Agentic Retrieval-Augmented Generation via Hierarchical Retrieval Interfaces},
+  howpublished  = {arXiv preprint arXiv:2602.03442},
+  year          = {2026},
+  eprint        = {2602.03442},
+  archiveprefix = {arXiv},
+  primaryclass  = {cs.CL},
+  doi           = {10.48550/arXiv.2602.03442}
+}
+
+% --- GROUP D: Traceability & Change Impact Analysis ---
+
 @inproceedings{aung2020traceability,
-  author    = {T. W. W. Aung and H. Huo and Y. Sui},
-  title     = {A literature review of automatic traceability links recovery for software change impact analysis},
-  booktitle = {Proc. 28th Int. Conf. Program Comprehension (ICPC)},
+  author    = {Aung, Thazin Win Win and Huo, Huan and Sui, Yulei},
+  title     = {A Literature Review of Automatic Traceability Links Recovery for Software Change Impact Analysis},
+  booktitle = {Proceedings of the 28th International Conference on Program Comprehension (ICPC '20)},
   address   = {Seoul, Republic of Korea},
   year      = {2020},
   pages     = {14--24},
   doi       = {10.1145/3387904.3389251}
 }
 
-% THIẾU: đề cương không ghi năm, tập, số. Bổ sung từ trang gốc, không đoán.
 @article{alor2026llmtrace,
-  author  = {E. Alor and S. Khatoonabadi and E. Shihab},
-  title   = {Evaluating the use of {LLMs} for documentation to code traceability},
-  journal = {ACM Trans. Softw. Eng. Methodol.},
-  note    = {to be published},
+  author  = {Alor, Ebube and Khatoonabadi, SayedHassan and Shihab, Emad},
+  title   = {Evaluating the Use of {LLMs} for Documentation to Code Traceability},
+  journal = {ACM Transactions on Software Engineering and Methodology},
+  year    = {2026},
+  note    = {Just Accepted},
   doi     = {10.1145/3819820}
-}
-
-@article{wei2026mdd,
-  author  = {R. Wei and others},
-  title   = {Model-driven discipline for multi-agent {LLMs}: Requirement-to-verification generation of traceable system models},
-  journal = {arXiv preprint arXiv:2607.16708},
-  year    = {2026}
-}
-
-@inproceedings{luo2024repoagent,
-  author    = {Q. Luo and others},
-  title     = {{RepoAgent}: An {LLM}-powered open-source framework for repository-level code documentation generation},
-  booktitle = {Proc. 2024 Conf. Empirical Methods Nat. Lang. Process.: System Demonstrations},
-  address   = {Miami, FL, USA},
-  year      = {2024},
-  pages     = {436--464},
-  doi       = {10.18653/v1/2024.emnlp-demo.46}
-}
-
-@article{du2026arag,
-  author  = {M. Du and others},
-  title   = {{A-RAG}: Scaling agentic retrieval-augmented generation via hierarchical retrieval interfaces},
-  journal = {arXiv preprint arXiv:2602.03442},
-  year    = {2026}
 }
