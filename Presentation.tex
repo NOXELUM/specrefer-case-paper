@@ -1,0 +1,117 @@
+\documentclass[pdf]{beamer}
+
+\mode<presentation>
+{
+  \usetheme{Warsaw}}
+ 
+\usepackage[english]{babel}
+\usepackage{tikz}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\usepackage{subfig}
+\usepackage{graphicx} 
+\usepackage{epstopdf}
+\usepackage{color}
+\usepackage{multirow}
+\useoutertheme{infolines}
+\setbeamertemplate{itemize items}[ball] % if you want a ball
+\setbeamertemplate{itemize subitem}[square] % if you wnat a circle
+\setbeamertemplate{itemize subsubitem}[triangle] % if you want a triangle
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{footline}
+{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.60\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{subsection in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.20\paperwidth,ht=2.25ex,dp=1ex,center]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}
+    \insertframenumber{}/\inserttotalframenumber 
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+\makeatletter
+\setbeamertemplate{headline}
+{%
+  \leavevmode%
+  \@tempdimb=2.4375ex%
+  \ifnum\beamer@subsectionmax<\beamer@sectionmax%
+    \multiply\@tempdimb by\beamer@sectionmax%
+  \else%
+    \multiply\@tempdimb by\beamer@subsectionmax%
+  \fi%
+  \ifdim\@tempdimb>0pt%
+    \advance\@tempdimb by 1.825ex%
+    \begin{beamercolorbox}[wd=.55\paperwidth,ht=\@tempdimb]{section in head/foot}%
+      \vbox to\@tempdimb{\vfil\insertsectionnavigation{.55\paperwidth}\vfil}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.55\paperwidth,ht=\@tempdimb]{subsection in head/foot}%
+      \vbox to\@tempdimb{\vfil\insertsubsectionnavigation{.55\paperwidth}\vfil}%
+    \end{beamercolorbox}%
+  \fi%
+}
+\makeatother
+
+\title[MAC protocol for IEEE 802.11ah networks] 
+{MAC protocol for IEEE 802.11ah networks}
+\author[Duc Dang] 
+{Duc Ngoc Minh Dang}
+\date[2025] 
+{\textcolor{red}{2025 International Conference on..... }\\
+
+\small \textcolor{blue}{\today}}
+
+\subject{2025}
+
+\begin{document}
+
+\begin{frame}[plain]
+	\titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+	\tableofcontents
+	% You might wish to add the option [pausesections]
+\end{frame}
+
+\section{Introduction }
+\subsection{IEEE 802.11ah}
+
+\begin{frame}{IEEE 802.11ah}
+	IEEE 802.11ah, known as WiFi HaLow:
+	\begin{itemize}
+		\item operates in the sub-1GHz license-exempt ISM bands 
+		\item enables longer transmission range, up to 1 km     
+		\item provides network connectivity up to 8192 stations from 150 kbps to 78 Mbps
+		\item features fast authentication and association, restricted access window (RAW) and target wakeup time (TWT)
+	\end{itemize}
+\end{frame}
+
+\begin{frame}{US channelization}
+	\begin{figure}[htp]
+		\centering
+		\includegraphics[width=2 in]{Figures/FPTU_logo.png}
+		\label{Topology}
+	\end{figure}
+\end{frame}
+
+
+\section{Conclusion}
+\begin{frame}{Conclusion}
+	\begin{itemize}
+		\item UR-MAC protocol allows stations to register uplink communication in advance. 
+		\item UR-MAC protocol improves the fairness index among stations compared to the IEEE 802.11ah.
+		%\item \textcolor{red}{In SF-MAC protocol, AP requires two transceivers.}
+	\end{itemize}
+\end{frame}
+	
+\begin{frame}
+	\centering
+	THANK YOU!\\			  
+\end{frame}		
+\end{document}

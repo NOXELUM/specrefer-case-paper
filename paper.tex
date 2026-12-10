@@ -1,0 +1,108 @@
+\documentclass[11pt,conference,onecolumn]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage[pdftex]{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{cite}        % IEEE citation (nganh CNTT dung IEEE)
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{booktabs}    % bang dep cho phan ket qua
+
+\begin{document}
+
+% ---------- Title: cu the, ngan gon, mo ta duoc de tai ----------
+\title{SpecRefer: A Structured Specification Repository for Coding Agents in Spec-Driven Development}
+
+% Ten tac gia viet khong dau (nhu mau cua cuoc thi). Dien email that.
+\author{
+Van Khanh Khuyen, Bui Hai Dang, Phan Minh Tam, and Nguyen The Hoang\IEEEauthorrefmark{1}\\
+FPT University, Ho Chi Minh Campus, Vietnam\\
+\{email1, email2\}@fpt.edu.vn, and \{mentor1, mentor2\}@fe.edu.vn}
+% \IEEEauthorrefmark{1} danh dau mentor: chinh lai cho dung mau.
+
+\maketitle
+
+% ---------- Abstract: toi da 250 tu, KHONG ky tu dac biet/cong thuc/footnote ----------
+\begin{abstract}
+% Goi y 5 y (tu viet bang loi cua nhom):
+% 1) Boi canh + van de  2) Phuong phap SpecRefer  3) Cach danh gia
+% 4) Ket qua chinh (so lieu that)  5) Y nghia/han che.
+TODO
+\end{abstract}
+
+\begin{IEEEkeywords}
+% 3-5 tu khoa theo de cuong.
+specification repository, coding agents, traceability links, change impact analysis
+\end{IEEEkeywords}
+
+\section{Introduction}
+% Theo huong dan: tong quan hien trang -> chu de cu the -> cau hoi nghien cuu.
+% Nguon: de cuong muc 1.1, 1.2. RUT GON manh (de cuong 11 trang, bai < 10 trang).
+% Cuoi muc: neu RQ1-RQ3 va cac dong gop (C1 phuong phap, C2 prototype, C3 thuc nghiem).
+TODO
+
+\section{Related Work}
+% 3 nhom nhu de cuong: (a) SDD va kho dac ta, (b) lay ngu canh cua coding agent,
+% (c) truy hoi co cau truc va truy vet phan mem. Khoang 1 den 1.5 trang.
+TODO
+
+\section{Method}
+\subsection{Overview of SpecRefer}
+% 3 thanh phan + quy tac bao tri link. Co the them 1 hinh tong quan.
+TODO
+\subsection{Metadata Index}
+% Dinh dang INDEX.md (xem docs/design-v0.md muc 2).
+TODO
+\subsection{Typed Traceability Links}
+% 3 loai link + phep thu chon loai + rang buoc (design-v0.md muc 3).
+TODO
+\subsection{Retrieval Rules}
+% Consumer va maintainer (design-v0.md muc 4). Co the dung Algorithm.
+TODO
+\subsection{Link Maintenance}
+% Quy trinh AI sinh link, kiem tra tu dong, nguoi review (design-v0.md muc 5).
+TODO
+
+\section{Experimental Setup}
+\subsection{Case Repository and Tasks}
+% Nguon dac ta, so tai lieu theo loai, so task, so kich ban thay doi,
+% cach lap reference set doc lap (lap truoc khi tao link).
+TODO
+\subsection{Conditions and Metrics}
+% 4 dieu kien: free exploration, index only, links only, full SpecRefer.
+% Do: recall, do dung cau tra loi, input token, so file mo, tool call, chi phi API;
+% RQ3: coverage va so ung vien thua.
+TODO
+
+\section{Results and Discussion}
+% Ket qua THAT sau khi chay thi nghiem. Bang so sanh 4 dieu kien (RQ1, RQ2),
+% bang RQ3, cong suc bao tri link (RO6).
+% Bat buoc: dien giai ket qua va NEU HAN CHE (1 repo, it task, agent dao dong).
+\subsection{RQ1: Retrieval Completeness and Cost}
+TODO
+\subsection{RQ2: Component Contribution}
+TODO
+\subsection{RQ3: Change-Impact Identification}
+TODO
+\subsection{Link-Maintenance Effort}
+TODO
+\subsection{Limitations}
+TODO
+
+\section{Conclusion}
+% Tom tat phat hien chinh, goi y huong nghien cuu tiep (tach tung loai link,
+% so sanh voi vector retrieval, tu dong cap nhat tai lieu).
+TODO
+
+\section*{Acknowledgment}
+% Cam on mentor. Neu co dung AI ho tro ngu phap/cau truc, ghi ro o day theo cam ket.
+TODO
+\nocite{*}
+\bibliographystyle{IEEEtran}  %use this for IT
+\bibliography{Bib_references}
+
+\end{document}
