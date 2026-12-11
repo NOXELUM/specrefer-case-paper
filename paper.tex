@@ -11,8 +11,14 @@
 \usepackage{url}
 \usepackage{hyperref}
 \usepackage{booktabs}    % bang dep cho phan ket qua
+\usepackage{placeins}    % giu float dung section, khong troi qua Conclusion/References
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
 \renewcommand{\labelitemi}{-}
 \renewcommand{\labelitemii}{-}
+\pagestyle{plain}
 
 \begin{document}
 
@@ -21,12 +27,13 @@
 
 % Ten tac gia viet khong dau (nhu mau cua cuoc thi). Dien email that.
 \author{
-Van Khanh Khuyen, Bui Hai Dang, Phan Minh Tam, and Nguyen The Hoang\IEEEauthorrefmark{1}\\
+Vang Khanh Khuyen, Bui Hai Dang, Minh Tam Phan\IEEEauthorrefmark{1}, and Hoang Nguyen-The\IEEEauthorrefmark{1}\\
 FPT University, Ho Chi Minh Campus, Vietnam\\
-\{email1, email2\}@fpt.edu.vn, and \{mentor1, mentor2\}@fe.edu.vn}
+KhuyenVKSE200481@fpt.edu.vn, email2@fpt.edu.vn, tampm@fe.edu.vn, and hoangnt20@fe.edu.vn}
 % \IEEEauthorrefmark{1} danh dau mentor: chinh lai cho dung mau.
 
 \maketitle
+\thispagestyle{plain}
 
 % ---------- Abstract: toi da 250 tu, KHONG ky tu dac biet/cong thuc/footnote ----------
 \begin{abstract}
@@ -42,44 +49,198 @@ specification repository, coding agents, traceability links, change impact analy
 \end{IEEEkeywords}
 
 \section{Introduction}
-% Theo huong dan: tong quan hien trang -> chu de cu the -> cau hoi nghien cuu.
-% Nguon: de cuong muc 1.1, 1.2. RUT GON manh (de cuong 11 trang, bai < 10 trang).
-% Cuoi muc: neu RQ1-RQ3 va cac dong gop (C1 phuong phap, C2 prototype, C3 thuc nghiem).
-TODO
+\label{sec:intro}
+
+Coding agents, which are large language model (LLM)-based systems that autonomously plan, modify, and test code across a repository~\cite{gloaguen2026agentsmd,agarwal2026sdd}, are rapidly reshaping software engineering. As implementation becomes increasingly automated, engineering effort is shifting toward expressing, curating, and verifying requirements~\cite{breaux2026genai}. Spec-driven development (SDD) addresses this shift by placing explicit natural-language specifications at the center of software development to communicate intent and guide coding agents~\cite{agarwal2026sdd,diaz2026sdd}; a recent empirical study already identified specification files in over 73,000 public GitHub repositories~\cite{agarwal2026sdd}. In practice, however, a specification is rarely contained in a single document. Teams decompose specifications across multiple specification artifacts, including requirements, use cases, business rules, and API contracts~\cite{agarwal2026sdd,chen2026tracedev}. Because a development task often depends on related artifacts that are not explicitly named in the user prompt, overlooking these dependencies can lead to incomplete implementations, while modifying one specification risks specification decay (specifications drifting out of sync with related artifacts and code) when affected documents are missed~\cite{breaux2026genai,agarwal2026sdd}.
+
+Currently, coding agents acquire repository context through iterative file searches and reads (e.g., via \texttt{grep}, \texttt{ls}, and \texttt{find}), which creates a difficult trade-off between coverage and cost~\cite{oskooei2026deepsearch}. Every tool output accumulates in the agent's trajectory (its interaction history across turns) and is re-transmitted in subsequent model inputs, where accumulated trajectory inputs can account for up to 99\% of token usage~\cite{xiao2026trajectory}. Simply trimming retrieved tokens does not reliably lower billed cost, because missing context can trigger additional searches and turns that offset local savings~\cite{weinberger2026token}. Static repository-level context files such as \texttt{AGENTS.md} likewise fail to improve task success consistently while increasing inference cost by over 20\% on average~\cite{gloaguen2026agentsmd}, and long-context models degrade when relevant details appear in the middle of long inputs~\cite{liu2024lost}. Even in read-only repository-level code question answering, deep agentic search achieved lower accuracy than semantic search (46.2\% compared with 65.2\%) at more than twice the cost per correct answer~\cite{oskooei2026deepsearch}, though those code-repository findings do not transfer directly to specification retrieval. It therefore remains unclear how coding agents can acquire complete task-time context from a specification repository without inflating trajectory cost or pulling in irrelevant text.
+
+Two adjacent research directions address parts of this challenge (detailed in Section~\ref{sec:related}), yet neither resolves it directly. First, structured and graph-based retrieval-augmented generation (RAG) methods organize corpora into trees or graphs~\cite{sarthi2024raptor,edge2024graphrag,wang2026graphskill}, but expanding from initial matches to neighboring nodes trades recall against precision by introducing irrelevant context~\cite{wu2026toporag,moore2026dotrag}, and automatically extracted relationships can introduce noise~\cite{zhuang2026linearrag}. Second, software traceability and change impact analysis methods establish explicit links between artifacts~\cite{aung2020traceability,chen2026tracedev,wei2026mdd}, but primarily target source code or generated system models rather than independently maintained natural-language specification repositories, and inaccurate links can degrade downstream quality~\cite{chen2026tracedev}. However, it remains unclear how specification artifacts can be explicitly connected and maintained so that coding agents can both acquire complete task-time context at controlled cost and identify affected documents during change impact analysis.
+
+To address this gap, we propose \textsc{SpecRefer}, a method for organizing and maintaining specification repositories for coding agents. \textsc{SpecRefer} combines three components: (1) a flat metadata index (\texttt{SPEC\_INDEX.md}) containing file paths, existing identifiers, and brief descriptions of artifact roles; (2) typed traceability links (\texttt{depends\_on}, \texttt{required\_by}, and \texttt{related}), each carrying a short justification (\texttt{why}), embedded within individual specification artifacts; and (3) role-specific retrieval rules that guide consumer agents (acquiring task-time context) and maintainer agents (performing change-impact identification after a specification changes). Links are authored and updated through AI-assisted, human-reviewed link maintenance backed by automated validation. We evaluate \textsc{SpecRefer} on a real Markdown-based specification repository as exploratory evidence, excluding vector-based retrieval comparisons, document format conversion, code-quality evaluation, and automatic document modification. Specifically, we investigate three research questions:
+\begin{itemize}
+\item RQ1 (retrieval completeness and cost): Does \textsc{SpecRefer} help consumer agents retrieve task-relevant specification artifacts with lower context-related costs while maintaining answer correctness, compared with free repository exploration?
+\item RQ2 (component contribution): What are the individual and combined contributions of the flat metadata index and typed traceability links to retrieval completeness, answer correctness, and context-related costs?
+\item RQ3 (change-impact identification): Can \textsc{SpecRefer} help maintainer agents identify specification artifacts requiring review or modification after a specification change, and how many unnecessary candidates does it produce?
+\end{itemize}
+In addition to RQ1--RQ3, we characterize link-maintenance effort (the frequency of link updates and human revisions to AI-generated links) to assess the practical overhead of keeping relationships current.
+
+This paper makes three contributions:
+\begin{itemize}
+\item C1 (methodological): The design of \textsc{SpecRefer}, defining its flat metadata index, typed traceability links, role-specific retrieval rules, and AI-assisted, human-reviewed link maintenance rules (Section~\ref{sec:method}).
+\item C2 (implementation): A lightweight prototype that operationalizes \textsc{SpecRefer} on a real Markdown-based specification repository using plain Markdown, YAML front matter, Git, agent skills, and automated validation scripts without external infrastructure (Sections~\ref{sec:method} and~\ref{sec:setup}).
+\item C3 (empirical): Exploratory evidence comparing four experimental conditions on retrieval completeness, answer correctness, context-related costs, component contributions, change-impact identification, and link-maintenance effort (Sections~\ref{sec:setup} and~\ref{sec:discussion}).
+\end{itemize}
+The remainder of this paper reviews related work (Section~\ref{sec:related}), presents the \textsc{SpecRefer} method (Section~\ref{sec:method}), details the experimental setup (Section~\ref{sec:setup}), reports and discusses the results (Section~\ref{sec:discussion}), and concludes with limitations and future work (Section~\ref{sec:conclusion}).
 
 \input{related}
 
 \section{Method}
+\label{sec:method}
+
 \subsection{Overview of SpecRefer}
-% 3 thanh phan + quy tac bao tri link. Co the them 1 hinh tong quan.
-TODO
+\label{sec:method-overview}
+
+\textsc{SpecRefer} treats a specification repository as an explicit graph of plain Markdown files so that coding agents can navigate it using standard file-reading and search tools without external databases, vector stores, or indexing servers. Because \textsc{SpecRefer} targets spec-driven development projects, it assumes that the repository already exhibits a baseline structure (specifications grouped into recognizable artifact types and document boundaries rather than an unstructured collection of ad-hoc notes), onto which \textsc{SpecRefer} layers explicit indexing, typed traceability, and bounded traversal. Its design follows three principles:
+
+\begin{itemize}
+\item Separation of structure from content: repository-level metadata resides in a flat index file (\texttt{SPEC\_INDEX.md}), while inter-artifact relationships reside in YAML front matter before each specification's first heading. Specification bodies remain untouched, allowing structural artifacts to be diffed, reviewed, and versioned alongside specifications in Git.
+\item One graph serving two roles in opposite directions: the same set of typed traceability links supports both consumer agents (following outgoing dependencies to gather task context) and maintainer agents (following incoming reverse dependencies to identify documents potentially affected by a change).
+\item Bounded by design: because indiscriminate graph expansion trades recall against precision and inflates agent trajectory costs~\cite{wu2026toporag,moore2026dotrag,xiao2026trajectory}, \textsc{SpecRefer} bounds role descriptions, link justifications, contextual link counts, and traversal depth rather than imposing an arbitrary cap on the total number of required files.
+\end{itemize}
+
+The method consists of three structural and behavioral components (a flat metadata index in Section~\ref{sec:method-index}, typed traceability links in Section~\ref{sec:method-links}, and role-specific retrieval rules in Section~\ref{sec:method-rules}), supported by an AI-assisted, human-reviewed maintenance and automated validation workflow (Section~\ref{sec:method-maintenance}). The prototype packages these rules as reusable agent skills (covering index maintenance, link authoring, and role-specific traversal) paired with automated validation tools.
+
 \subsection{Metadata Index}
-% Dinh dang INDEX.md (xem docs/design-v0.md muc 2).
-TODO
+\label{sec:method-index}
+
+The flat metadata index (\texttt{SPEC\_INDEX.md}) provides a single entry point for artifact discovery and identifier resolution. It is stored as a Markdown table with three columns: \texttt{Path}, \texttt{IDs}, and \texttt{Role}, sorted ascending by repository-relative file path. A machine-readable header records the index format version, the last synchronized version-control commit, and the total indexed file count.
+
+Index construction and incremental updates follow four rules:
+\begin{itemize}
+\item One row per specification file: every specification file receives exactly one flat row, with no nested grouping; non-specification files (such as repository READMEs, build outputs, or tool configurations) are excluded.
+\item Verbatim identifier extraction: the \texttt{IDs} column records only identifiers that appear verbatim in the file, separated by commas, or a dash (\texttt{-}) when a file has no identifier. When a file aggregates related sub-items (such as an API contract file containing multiple endpoint codes), those sub-identifiers are listed in \texttt{IDs} so agents can resolve them directly to the parent file.
+\item Concise navigation roles: the \texttt{Role} column states what the file specifies and when an agent should open it, following the pattern \texttt{<artifact type>: <what it specifies>. Open when <trigger>.} in roughly 25 words or fewer. Roles serve as opening hints rather than summaries, and uncertain entries are marked with \texttt{[review]} for human inspection.
+\item Incremental Git-based maintenance: when specifications evolve, the index is updated incrementally from version-control diffs since the last synchronized commit (handling file additions, deletions, renames, content edits, splits, and merges) while preserving still-valid roles to keep diffs minimal.
+\end{itemize}
+
+An automated index validator verifies that every specification file on disk has a matching row (flagging missing or stale rows), that every listed identifier appears verbatim in its target file without duplicate ownership across files, and that the header synchronization metadata and file count match the repository state.
+
 \subsection{Typed Traceability Links}
-% 3 loai link + phep thu chon loai + rang buoc (design-v0.md muc 3).
-TODO
+\label{sec:method-links}
+
+Explicit inter-specification relationships are stored in a YAML front matter block before the document's level-1 heading, containing the file's \texttt{id} and a \texttt{links} mapping with up to three typed lists: \texttt{depends\_on}, \texttt{required\_by}, and \texttt{related}. Each link entry carries two required fields: \texttt{ref} (the target artifact's identifier, or its repository-relative path if it has no identifier) and \texttt{why} (a concise justification of at most 12 words explaining why the relationship exists). Table~\ref{tab:link-types} summarizes the semantics, decision test, and structural constraints for each link type.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption{Typed Traceability Link Taxonomy, Decision Tests, and Structural Constraints in \textsc{SpecRefer}}
+\label{tab:link-types}
+\begin{tabular}{@{}p{0.13\linewidth}p{0.25\linewidth}p{0.31\linewidth}p{0.23\linewidth}@{}}
+\toprule
+Link Type & Semantics & Decision Test & Constraints \\
+\midrule
+\texttt{depends\_on} & Artifact A requires artifact B to be understood or implemented correctly. & Could an agent implementing A without reading B produce a wrong or incomplete result? & Uncapped per file; direct links only; mandatory \texttt{why} ($\le 12$ words). \\
+\texttt{required\_by} & Exact reverse of \texttt{depends\_on} (B lists A because A depends on B). & Never authored independently; generated mechanically as the mirror of \texttt{depends\_on}. & Uncapped per file; strict bidirectional mirror of \texttt{depends\_on}; mandatory \texttt{why}. \\
+\texttt{related} & Contextual artifact that helps a reader but does not alter A's requirements. & Would reading B help a reader without changing what A must do? & Symmetric; soft cap $\le 3$ per file; mandatory \texttt{why} ($\le 12$ words). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Link authoring enforces five precision rules to prevent noisy graphs:
+\begin{itemize}
+\item Conservative type selection: when uncertain between \texttt{depends\_on} and \texttt{related}, authors select \texttt{related} so weak associations do not drag irrelevant files into task context or change-review lists.
+\item Structural fan-out without arbitrary caps: \texttt{depends\_on} and \texttt{required\_by} have no per-file count cap, reflecting natural repository asymmetry (use cases fan out to many business rules, entities, and APIs, whereas foundational rules and entities accumulate many incoming \texttt{required\_by} links). Only \texttt{related} carries a soft cap (default at most 3 per file) because contextual links are judgment-based.
+\item Direct, evidence-backed links only: links must reflect explicit mentions, shared rule/entity/endpoint identifiers, or clear behavioral coupling rather than topic similarity. Transitive shortcuts (linking A to C when A depends on B and B depends on C) are prohibited unless A depends on C independently.
+\item File-level granularity: links always target specification files rather than sub-document codes. For example, endpoint codes within an API contract file are not link targets; instead, the link targets the API group file and cites the relevant endpoint code in \texttt{why}.
+\item Graph hygiene: self-links, duplicate targets, links pointing outside the specification root, and edits to specification body text are disallowed.
+\end{itemize}
+
 \subsection{Retrieval Rules}
-% Consumer va maintainer (design-v0.md muc 4). Co the dung Algorithm.
-TODO
-\subsection{Link Maintenance}
-% Quy trinh AI sinh link, kiem tra tu dong, nguoi review (design-v0.md muc 5).
-TODO
+\label{sec:method-rules}
+
+\textsc{SpecRefer} defines deterministic, role-specific retrieval rules over the shared index and link graph. Table~\ref{tab:retrieval-rules} contrasts how consumer and maintainer agents traverse the same links for their respective tasks.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption{Role-Specific Retrieval Rules Over the Shared \textsc{SpecRefer} Graph}
+\label{tab:retrieval-rules}
+\begin{tabular}{@{}p{0.16\linewidth}p{0.40\linewidth}p{0.38\linewidth}@{}}
+\toprule
+Dimension & Consumer Agent (Task-Time Context Acquisition) & Maintainer Agent (Change-Impact Identification) \\
+\midrule
+Starting point & Entry specifications named in the task or discovered via \texttt{SPEC\_INDEX.md} (or repository search when no index is present). & Specification artifact(s) modified by a change, together with a description of what changed. \\
+Primary direction & Follow \texttt{depends\_on} up to 2 hops from entry specifications, using \texttt{why} to confirm relevance before opening. & Follow \texttt{required\_by} up to 2 hops from changed specifications, grouping candidates by hop with each link's \texttt{why}. \\
+Contextual links & Follow \texttt{related} at most 1 hop when \texttt{why} bears on the task; do not expand further from files reached via \texttt{related}. & Include 1-hop \texttt{related} neighbors only when the change touches the aspect described in \texttt{why}. \\
+Opposite direction & Do not follow \texttt{required\_by}. & Do not include \texttt{depends\_on} targets unless the change contradicts them. \\
+Stopping and output & Stop when no unopened target remains within the hop rules; fall back to repository search if context is still incomplete. No fixed file-count cap. & Output a candidate review list grouped by hop with \texttt{why} and check notes; never auto-modify candidate documents. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two design choices govern consumer traversal in practice. First, agents must read every opened specification file in full, including its YAML front matter, rather than relying on index roles or search snippets as substitutes for specification text. Second, the earlier design's 12-file limit for consumer retrieval was removed because realistic development tasks can legitimately require more than 12 interrelated artifacts; traversal scope is instead controlled through link precision, \texttt{why}-guided filtering, and the 2-hop boundary on link expansion (while explicit references in specification body text remain resolvable through the general retrieval procedure).
+
+\subsection{Link Maintenance and Validation}
+\label{sec:method-maintenance}
+
+Because specifications evolve continuously, \textsc{SpecRefer} pairs AI-assisted link authoring with mandatory automated validation and human review. Link maintenance operates in three modes packaged as an agent maintenance skill:
+\begin{itemize}
+\item Bootstrap: on an unlinked repository, the agent reads specification files in top-down layers (use cases, then business rules, entities, and API contracts), proposes \texttt{depends\_on} and \texttt{related} links based on the decision tests in Table~\ref{tab:link-types}, generates all \texttt{required\_by} entries mechanically as exact mirrors, and enforces symmetry on \texttt{related}.
+\item Update: when one or more specifications change, the agent re-reads only the modified files, updates their outgoing links and the corresponding mirror entries in neighboring files, updates front matter references repository-wide if an identifier or path changed, and reports affected \texttt{required\_by} and \texttt{related} neighbors for review without editing their body text.
+\item Audit: on demand, the agent runs the validator and spot-checks a sample of links (prioritizing vague \texttt{why} descriptions, files exceeding the \texttt{related} soft cap, and unlinked orphan files) to verify that link types and justifications still hold.
+\end{itemize}
+
+Before any AI-proposed links are presented to a human reviewer, they must pass a zero-error automated validation gate implemented by automated link validators that enforce both repository-agnostic graph rules and repository-specific naming and identifier conventions. The validators reject unresolved references, missing mirrors between \texttt{depends\_on} and \texttt{required\_by}, asymmetric \texttt{related} links, self-links, duplicate targets, missing \texttt{why} fields, and mismatches between front matter \texttt{id} and document headings. Non-fatal warnings (including files exceeding the \texttt{related} soft cap, \texttt{depends\_on} cycles, and orphan files) are surfaced alongside a concise review summary (link counts by type and a short list of uncertain links requiring human attention). AI-generated links are never treated as final until approved or revised by a human reviewer.
 
 \section{Experimental Setup}
+\label{sec:setup}
+
 \subsection{Case Repository and Tasks}
-% Nguon dac ta, so tai lieu theo loai, so task, so kich ban thay doi,
-% cach lap reference set doc lap (lap truoc khi tao link).
-TODO
-\subsection{Conditions and Metrics}
-% 4 dieu kien: free exploration, index only, links only, full SpecRefer.
-% Do: recall, do dung cau tra loi, input token, so file mo, tool call, chi phi API;
-% RQ3: coverage va so ung vien thua.
-TODO
+\label{sec:setup-repo}
+
+We evaluate \textsc{SpecRefer} on a real, anonymized Markdown specification repository from a software engineering project (a racehorse transport management system). Consistent with \textsc{SpecRefer}'s design assumption for spec-driven projects, the repository is organized into 242 Markdown specification files across five artifact groups: 4 overview documents (\texttt{OV}), 72 use cases (\texttt{UC}), 73 business rules (\texttt{BR}) plus 1 incident manual (\texttt{MAN-01}), 34 API contract files covering 175 endpoint codes (\texttt{API}), and 58 entity definitions (\texttt{ENT}).
+
+For task-time retrieval evaluation (RQ1 and RQ2), we define five representative software development tasks (\texttt{T01}--\texttt{T05}) written as realistic developer requests that do not explicitly name all required specifications. As summarized in Table~\ref{tab:tasks}, these five tasks span two practical usage families (feature implementation and specification change) and range from an explicit identifier cue (\texttt{T01}) to broad, cross-flow policy modification (\texttt{T04}). Each task is paired with an oracle reference set of required artifacts and six check questions (\texttt{Q1}--\texttt{Q6}) covering business rules, use cases, API contracts, and multi-file state or error constraints. Each question specifies typed answer fields (\texttt{bool}, \texttt{set}, or string) with accepted surface variants so scoring is deterministic. To prevent circularity, reference sets and check questions were authored independently on the link-free repository branch (\texttt{cond-1-free}); although traceability links existed on a separate working branch, the reference-set author worked exclusively on the link-free snapshot and did not inspect the links. For change-impact identification (RQ3), predefined specification change scenarios are evaluated against independently established reference sets of affected documents.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\caption{Taxonomy of the Five Representative Evaluation Tasks (\texttt{T01}--\texttt{T05})}
+\label{tab:tasks}
+\begin{tabular}{@{}p{0.06\linewidth}p{0.16\linewidth}p{0.20\linewidth}p{0.16\linewidth}r p{0.27\linewidth}@{}}
+\toprule
+Task & Family & Archetype & Entry Cue & $|O|$ & Representative Request \\
+\midrule
+\texttt{T01} & Feature implementation & Explicit-ID implementation & Explicit ID (\texttt{UC-47}) & 10 & Implement \texttt{UC-47}. \\
+\texttt{T03} & Feature implementation & Semantic functional implementation & Implicit (UI/function) & 17 & Start implementing the password-change page. \\
+\texttt{T05} & Feature implementation & Behavioral workflow implementation & Implicit (workflow) & 11 & Implement requesting customers to resubmit invalid documents. \\
+\texttt{T02} & Specification change & Targeted constraint modification & Implicit (rule param.) & 25 & Change the maximum horses per transport from 9 to 12. \\
+\texttt{T04} & Specification change & Cross-flow policy modification & Implicit (multi-flow) & 52 & Allow deferred and installment deposit payments before departure. \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\parbox{0.98\linewidth}{\footnotesize Note: $|O|$ denotes the size of the oracle reference set of required specifications independently authored on \texttt{cond-1-free}.}
+\end{table}
+
+\subsection{Conditions, Execution Protocol, and Metrics}
+\label{sec:setup-protocol}
+
+We use a $2 \times 2$ factorial design over four fixed-commit Git branches generated cleanly from the same specification snapshot:
+\begin{itemize}
+\item \texttt{cond-1-free}: plain Markdown specifications without \texttt{SPEC\_INDEX.md} or YAML front matter links.
+\item \texttt{cond-2-index}: adds \texttt{SPEC\_INDEX.md} at the repository root without traceability links.
+\item \texttt{cond-3-links}: adds typed YAML front matter links (\texttt{depends\_on}, \texttt{required\_by}, \texttt{related}) without \texttt{SPEC\_INDEX.md}.
+\item \texttt{cond-4-full}: includes both \texttt{SPEC\_INDEX.md} and typed traceability links.
+\end{itemize}
+
+All four branches have byte-identical specification bodies with relative body hyperlinks stripped so implicit links do not leak into link-free conditions. Each branch includes a shared retrieval protocol written as an agent instruction skill to standardize execution across conditions. The protocol requires read-only exploration, prohibits code or plan generation, mandates reading opened specifications in full before listing them as required, and directs the agent to iterate over an unresolved-reference list (stopping once no unresolved references remain, with at most three searches per unresolved item and a 50-tool-call safety cap) before outputting a fixed JSON report. Across all four branches, this shared protocol is identical except for its navigation guidance (free exploration, index-guided lookup, 2-hop link traversal with identifier search, or combined index and link traversal) and the corresponding provenance tag recorded for each retrieved file.
+
+We evaluate two recent models commonly used as coding agents, claude-sonnet-5.5-medium and gemini-4-hydrogen-high, executed through a non-interactive CLI runner. For each model, every task--condition pair is executed for $n = 5$ independent replications ($5 \times 4 \times 5 = 100$ runs per model; 200 runs in total). Aggregate results are reported as macro-averages over the five tasks so that each task receives equal weight regardless of oracle size. To ensure that the agent neither reads specifications while being tested nor incurs answering costs while retrieving, each run follows a two-phase pipeline within a single conversation:
+\begin{itemize}
+\item Phase 1 (retrieval): the agent operates on an isolated snapshot exported via \texttt{git archive} (excluding \texttt{.git} and all evaluation artifacts) with non-workspace file access disabled, gathers the task's required specifications, and emits a structured retrieval report.
+\item Inter-phase wipe and Phase 2 (answering): immediately after Phase 1 completes, the snapshot directory is deleted and replaced with an empty directory. The same conversation is resumed in that empty workspace with tool use strictly forbidden, and the agent answers \texttt{Q1}--\texttt{Q6} solely from its Phase-1 context (returning \texttt{NOT\_FOUND} when information is missing). Conversation state is cleared between replications.
+\end{itemize}
+
+Each run is accepted only after an automated post-run transcript audit verifies zero tool calls in Phase 2 and reconciles per-step token logs with reported Phase-1 and Phase-2 usage; the audit also checks full-file line coverage for every file opened in Phase 1 at the pinned commit and logs any partial reads.
+
+We evaluate RQ1 and RQ2 using four metric groups (supplemented by total opened files from audited Phase-1 read logs to capture retrieval breadth):
+\begin{itemize}
+\item Artifact recall: $|R \cap O| / |O|$ (reported as a percentage and raw ratio), where $R$ is the set of required artifacts reported in Phase 1 and $O$ is the task oracle.
+\item Excess specifications and opened files: $|R \setminus O|$, counting reported artifacts not present in the oracle, together with the total number of specification files opened during Phase 1.
+\item Phase-1 token cost: total Phase-1 input tokens (uncached input plus cache-read tokens) and Phase-1 output tokens, measured separately from Phase-2 answering tokens. Because different models rely on distinct tokenizers and token accounting conventions, we do not compare raw token totals across models; instead, token efficiency is reported as each model's relative percentage change against its own \texttt{cond-1-free} baseline.
+\item Check-question accuracy: number of questions (\texttt{Q1}--\texttt{Q6}) answered correctly in Phase 2 after type-aware normalization (\texttt{bool}, unordered uppercase \texttt{set}, or case-folded string); a question is scored correct only when all of its constituent fields match the answer key or an accepted variant.
+\end{itemize}
+To answer RQ2, we decompose the $2 \times 2$ design within each model into the main effect of adding the flat metadata index (averaging \texttt{cond-2-index} minus \texttt{cond-1-free} and \texttt{cond-4-full} minus \texttt{cond-3-links}) and the main effect of adding typed traceability links (averaging \texttt{cond-3-links} minus \texttt{cond-1-free} and \texttt{cond-4-full} minus \texttt{cond-2-index}). For RQ3, candidate sets produced by maintainer traversal are evaluated by coverage (proportion of reference affected documents identified) and unnecessary candidates (identified documents outside the reference set). Link-maintenance effort is additionally summarized from update and human-revision records.
 
 \input{discussion}
 
 \section{Conclusion}
+\label{sec:conclusion}
 % Tom tat phat hien chinh, goi y huong nghien cuu tiep (tach tung loai link,
 % so sanh voi vector retrieval, tu dong cap nhat tai lieu).
 TODO
@@ -89,5 +250,19 @@ TODO
 TODO
 \bibliographystyle{IEEEtran}  %use this for IT
 \bibliography{Bib_references}
+
+\clearpage
+\appendices
+\section{Per-Task Distributions Across All 200 Runs}
+\label{app:per-task}
+
+Fig.~\ref{fig:per-task} provides the complete per-run distributions across all 200 evaluation runs ($n = 5$ independent replications per task--condition cell for both claude-sonnet-5.5-medium and gemini-4-hydrogen-high), showing relative Phase-1 input tokens (normalized to each task's own \texttt{cond-1-free} mean) and artifact recall with all vertical axes starting at $0\%$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{Figures/fig_per_task_tokens_recall.pdf}
+\caption{Per-task distributions across all $n = 5$ independent runs (translucent dots), $[\min, \max]$ stems, and means (distinct marker shapes and monochrome fills per condition) for relative Phase-1 input tokens and artifact recall, grouped into feature implementation (\texttt{T01}, \texttt{T03}, \texttt{T05}) and specification change (\texttt{T02}, \texttt{T04}). All vertical axes begin at $0\%$.}
+\label{fig:per-task}
+\end{figure}
 
 \end{document}
