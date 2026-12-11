@@ -9,9 +9,9 @@ All 200 scheduled evaluation runs ($5 \text{ tasks} \times 4 \text{ conditions} 
 \subsection{RQ1: Retrieval Completeness and Cost}
 \label{sec:res-rq1}
 
-When evaluated across all five tasks under the two-phase retrieval protocol, full \textsc{SpecRefer} achieved the largest overall Phase-1 token reductions on both models relative to each model's own free-exploration baseline (Table~\ref{tab:overall-results}, Fig.~\ref{fig:overview}). On claude-sonnet-5.5-medium, full \textsc{SpecRefer} reduced macro-averaged Phase-1 input tokens by $19.1\%$ and output tokens by $27.1\%$; on gemini-4-hydrogen-high, it reduced input tokens by $41.6\%$ and output tokens by $11.6\%$. At the same time, macro-averaged artifact recall decreased slightly under full \textsc{SpecRefer} compared with free exploration on both models ($71.1\%$ vs. $73.7\%$ on claude-sonnet-5.5-medium; $76.1\%$ vs. $77.7\%$ on gemini-4-hydrogen-high).
+When evaluated across all five tasks under the two-phase retrieval protocol, full \textsc{SpecRefer} achieved the largest overall Phase-1 token reductions on both models relative to each model's own free-exploration baseline (Table~\ref{tab:overall-results}, Fig.~\ref{fig:overview}). On claude-sonnet-5.5-medium, full \textsc{SpecRefer} reduced macro-averaged Phase-1 input tokens by $19.1\%$ and output tokens by $27.1\%$; on gemini-4-hydrogen-high, it reduced input tokens by $41.6\%$ and output tokens by $11.6\%$. At the same time, macro-averaged artifact recall decreased slightly under full \textsc{SpecRefer} compared with free exploration on both models ($68.9\%$ vs. $71.6\%$ on claude-sonnet-5.5-medium; $76.1\%$ vs. $77.7\%$ on gemini-4-hydrogen-high).
 
-\textbf{[TODO: replace claude-sonnet-5.5-medium recall in this paragraph, in the Recall column of Table~\ref{tab:overall-results}, and in Figs.~\ref{fig:overview}, \ref{fig:components}, and \ref{fig:per-task} with reported-file values (T03 over 17); macro-averages 72, 72, 67, 69\%; one-decimal values per scope still needed.]}
+\textbf{[TODO: regenerate Figs.~\ref{fig:overview}, \ref{fig:components}, and \ref{fig:per-task} with reported-file recall for claude-sonnet-5.5-medium (T03 over 17).]}
 
 Downstream check-question accuracy and excess specifications diverged across models under full \textsc{SpecRefer} (Table~\ref{tab:overall-results}, Fig.~\ref{fig:overview}). On gemini-4-hydrogen-high, mean check-question accuracy rose from $4.48/6$ in free exploration to $4.64/6$ in both index only and full \textsc{SpecRefer}, while excess specifications remained nearly unchanged ($4.60$ vs. $4.48$ files per task). On claude-sonnet-5.5-medium, full \textsc{SpecRefer} reduced excess specifications from $4.96$ to $3.80$ files per task and opened files from $19.4$ to $17.9$, but mean check-question accuracy declined slightly from $5.04/6$ to $4.80/6$.
 
@@ -29,10 +29,10 @@ Separating the five tasks by usage family revealed distinct cost and accuracy pr
 Scope & Model & Condition & $\Delta$ Input & $\Delta$ Output & Recall & Excess & Opened & Correct Q \\
  &  &  & (\% vs. Free) & (\% vs. Free) & (\%) & (files) & (files) & (/6) \\
 \midrule
-All 5 tasks & claude-sonnet-5.5-medium & Free exploration & $0.0$ & $0.0$ & 73.7 & 4.96 & 19.4 & 5.04 \\
-(macro-avg) & ($n=100$) & Index only & $-12.4$ & $-15.9$ & 74.0 & 4.92 & 19.8 & 5.00 \\
- &  & Links only & $-17.9$ & $-18.8$ & 68.1 & 2.64 & 16.1 & 4.84 \\
- &  & Full \textsc{SpecRefer} & $-19.1$ & $-27.1$ & 71.1 & 3.80 & 17.9 & 4.80 \\
+All 5 tasks & claude-sonnet-5.5-medium & Free exploration & $0.0$ & $0.0$ & 71.6 & 4.96 & 19.4 & 5.04 \\
+(macro-avg) & ($n=100$) & Index only & $-12.4$ & $-15.9$ & 71.8 & 4.92 & 19.8 & 5.00 \\
+ &  & Links only & $-17.9$ & $-18.8$ & 66.8 & 2.64 & 16.1 & 4.84 \\
+ &  & Full \textsc{SpecRefer} & $-19.1$ & $-27.1$ & 68.9 & 3.80 & 17.9 & 4.80 \\
 \cmidrule(lr){2-9}
  & gemini-4-hydrogen-high & Free exploration & $0.0$ & $0.0$ & 77.7 & 4.48 & 29.6 & 4.48 \\
  & ($n=100$) & Index only & $-40.4$ & $-11.1$ & 77.1 & 5.68 & 30.2 & 4.64 \\
@@ -40,8 +40,8 @@ All 5 tasks & claude-sonnet-5.5-medium & Free exploration & $0.0$ & $0.0$ & 73.7
  &  & Full \textsc{SpecRefer} & $-41.6$ & $-11.6$ & 76.1 & 4.60 & 29.0 & 4.64 \\
 \midrule
 Feature impl. & claude-sonnet-5.5-medium & Free exploration & $0.0$ & $0.0$ & 78.4 & 7.27 & 16.3 & 5.33 \\
-(\texttt{T01}, \texttt{T03}, \texttt{T05}) & ($n=60$) & Index only & $-10.9$ & $-22.6$ & 77.4 & 7.47 & 16.3 & 5.33 \\
- &  & Links only & $-14.5$ & $-16.9$ & 72.4 & 4.33 & 12.7 & 5.33 \\
+(\texttt{T01}, \texttt{T03}, \texttt{T05}) & ($n=60$) & Index only & $-10.9$ & $-22.6$ & 77.0 & 7.47 & 16.3 & 5.33 \\
+ &  & Links only & $-14.5$ & $-16.9$ & 71.8 & 4.33 & 12.7 & 5.33 \\
  &  & Full \textsc{SpecRefer} & $-16.7$ & $-33.1$ & 75.1 & 5.27 & 13.9 & 5.33 \\
 \cmidrule(lr){2-9}
  & gemini-4-hydrogen-high & Free exploration & $0.0$ & $0.0$ & 76.4 & 7.47 & 20.2 & 4.07 \\
@@ -49,10 +49,10 @@ Feature impl. & claude-sonnet-5.5-medium & Free exploration & $0.0$ & $0.0$ & 78
  &  & Links only & $-27.4$ & $-13.3$ & 73.3 & 4.40 & 14.8 & 4.27 \\
  &  & Full \textsc{SpecRefer} & $-42.5$ & $-13.9$ & 74.7 & 7.67 & 20.8 & 4.60 \\
 \midrule
-Spec change & claude-sonnet-5.5-medium & Free exploration & $0.0$ & $0.0$ & 66.7 & 1.50 & 24.2 & 4.60 \\
-(\texttt{T02}, \texttt{T04}) & ($n=40$) & Index only & $-14.7$ & $-5.8$ & 69.0 & 1.10 & 25.0 & 4.50 \\
- &  & Links only & $-22.9$ & $-21.6$ & 61.6 & 0.10 & 21.1 & 4.10 \\
- &  & Full \textsc{SpecRefer} & $-22.7$ & $-18.2$ & 65.1 & 1.60 & 23.9 & 4.00 \\
+Spec change & claude-sonnet-5.5-medium & Free exploration & $0.0$ & $0.0$ & 61.4 & 1.50 & 24.2 & 4.60 \\
+(\texttt{T02}, \texttt{T04}) & ($n=40$) & Index only & $-14.7$ & $-5.8$ & 64.1 & 1.10 & 25.0 & 4.50 \\
+ &  & Links only & $-22.9$ & $-21.6$ & 59.2 & 0.10 & 21.1 & 4.10 \\
+ &  & Full \textsc{SpecRefer} & $-22.7$ & $-18.2$ & 59.7 & 1.60 & 23.9 & 4.00 \\
 \cmidrule(lr){2-9}
  & gemini-4-hydrogen-high & Free exploration & $0.0$ & $0.0$ & 79.8 & 0.00 & 43.7 & 5.10 \\
  & ($n=40$) & Index only & $-40.0$ & $-7.5$ & 78.7 & 0.10 & 40.5 & 5.30 \\
@@ -74,9 +74,7 @@ Spec change & claude-sonnet-5.5-medium & Free exploration & $0.0$ & $0.0$ & 66.7
 \subsection{RQ2: Component Contribution}
 \label{sec:res-rq2}
 
-Decomposing the $2 \times 2$ design within each model showed opposing main effects on excess specifications and complementary reductions in token cost (Fig.~\ref{fig:components}b). Adding the flat metadata index produced the largest Phase-1 input-token main effect on gemini-4-hydrogen-high ($-28.5\%$) alongside a $-6.8\%$ effect on claude-sonnet-5.5-medium (with $+1.7$ percentage points in recall on claude-sonnet-5.5-medium and $-0.3$ percentage points on gemini-4-hydrogen-high), while increasing excess specifications ($+11.3\%$ on claude-sonnet-5.5-medium; $+35.3\%$ on gemini-4-hydrogen-high). By contrast, adding typed traceability links produced the largest reductions in excess specifications ($-34.7\%$ on claude-sonnet-5.5-medium; $-32.6\%$ on gemini-4-hydrogen-high, yielding $2.64$ excess files per task under links only on both models), while reducing input tokens ($-12.3\%$ and $-13.1\%$), reducing output tokens ($-15.0\%$ and $-4.1\%$), and lowering artifact recall ($-4.3$ percentage points on claude-sonnet-5.5-medium; $-1.3$ percentage points on gemini-4-hydrogen-high).
-
-\textbf{[TODO: recompute claude-sonnet-5.5-medium recall main effects in this paragraph from reported-file recall.]}
+Decomposing the $2 \times 2$ design within each model showed opposing main effects on excess specifications and complementary reductions in token cost (Fig.~\ref{fig:components}b). Adding the flat metadata index produced the largest Phase-1 input-token main effect on gemini-4-hydrogen-high ($-28.5\%$) alongside a $-6.8\%$ effect on claude-sonnet-5.5-medium (with $+1.2$ percentage points in recall on claude-sonnet-5.5-medium and $-0.3$ percentage points on gemini-4-hydrogen-high), while increasing excess specifications ($+11.3\%$ on claude-sonnet-5.5-medium; $+35.3\%$ on gemini-4-hydrogen-high). By contrast, adding typed traceability links produced the largest reductions in excess specifications ($-34.7\%$ on claude-sonnet-5.5-medium; $-32.6\%$ on gemini-4-hydrogen-high, yielding $2.64$ excess files per task under links only on both models), while reducing input tokens ($-12.3\%$ and $-13.1\%$), reducing output tokens ($-15.0\%$ and $-4.1\%$), and lowering artifact recall ($-3.9$ percentage points on claude-sonnet-5.5-medium; $-1.3$ percentage points on gemini-4-hydrogen-high).
 
 At the individual task level, structured conditions reduced mean Phase-1 input tokens in 29 of 30 model--task--treatment cells, with one negative exception on claude-sonnet-5.5-medium for \texttt{T05} under links only ($+1.9\%$, Fig.~\ref{fig:components}a). Under full \textsc{SpecRefer}, input-token reductions occurred in all 10 model--task pairs, ranging from $-7.3\%$ (\texttt{T05}) to $-31.6\%$ (\texttt{T01}) on claude-sonnet-5.5-medium and from $-24.5\%$ (\texttt{T05}) to $-51.8\%$ (\texttt{T01}) on gemini-4-hydrogen-high. Full per-run distributions across all 200 runs (Appendix~\ref{app:per-task}, Fig.~\ref{fig:per-task}) showed narrower input-token ranges under full \textsc{SpecRefer} than under free exploration on \texttt{T01}, \texttt{T03}, and \texttt{T04} for gemini-4-hydrogen-high, whereas artifact recall remained nearly invariant across conditions on \texttt{T03} ($32.9\%$--$35.3\%$ across both models) and \texttt{T05} on claude-sonnet-5.5-medium ($100.0\%$ in all 20 runs). On \texttt{T01} and \texttt{T02} for claude-sonnet-5.5-medium and on \texttt{T01} for gemini-4-hydrogen-high, combining the index with links in full \textsc{SpecRefer} yielded higher mean recall than links only while retaining lower input-token consumption than free exploration (Fig.~\ref{fig:components}a, Fig.~\ref{fig:per-task}).
 
