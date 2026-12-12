@@ -24,3 +24,14 @@ Mỗi mục ghi: vị trí, trước, sau, lý do, commit. Chỉ sửa cách di�
   - Hai con số vẫn đúng với bảng `tab:overall-results`, chỉ tách ý cho rõ.
 - **Giới hạn:** Abstract sau khi sửa là 247/250 từ. Thêm chữ thì phải cắt chỗ khác.
 - **Commit:** `33015a0`
+
+## 3. Các chỉnh sửa sau lượt soát toàn bài (12/12)
+
+| Vị trí | Sửa | Lý do |
+|---|---|---|
+| Hai chỗ ghi "replications" (Execution Completeness, mô tả Phase 2) | Đổi thành "repeated runs" | Thống nhất với quyết định của nhóm: 5 lần chạy là lặp lại, không phải mẫu độc lập. Commit `11027f2`. |
+| Abstract | "19.1% / 41.6% / 49% to 58%" thành "19.1 and 41.6 percent", "49 to 58 percent" | Quy định Abstract không có ký hiệu đặc biệt. Abstract còn 249/250 từ. |
+| Preamble | Thêm `\hypersetup{hidelinks}` | Bỏ khung đỏ quanh liên kết (Fig., Table, citation) trong PDF. |
+| Method, Retrieval Rules | Bỏ câu nhắc "earlier design's 12-file limit" | Bài không mô tả thiết kế cũ nên người đọc không hiểu. Giữ lại lý do không đặt giới hạn số file. |
+| Conclusion | "demonstrates" thành "indicates"; "confirmed" thành "suggested" | Nghiên cứu tự nhận là thăm dò, nên dùng từ ngữ thận trọng. |
+| Cuối bài, trước References | Thêm mục Acknowledgment nêu việc dùng AI | Guideline và template của cuộc thi có mục Acknowledgments. Ban đầu nhóm cam kết ghi rõ việc dùng AI ở đây. Chưa ghi tên công cụ và chưa có lời cảm ơn riêng, nhóm bổ sung nếu cần. |
