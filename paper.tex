@@ -29,18 +29,15 @@
 \author{
 Vang Khanh Khuyen, Bui Hai Dang, Minh Tam Phan\IEEEauthorrefmark{1}, and Hoang Nguyen-The\IEEEauthorrefmark{1}\\
 FPT University, Ho Chi Minh Campus, Vietnam\\
-KhuyenVKSE200481@fpt.edu.vn, email2@fpt.edu.vn, tampm@fe.edu.vn, and hoangnt20@fe.edu.vn}
-% \IEEEauthorrefmark{1} danh dau mentor: chinh lai cho dung mau.
+KhuyenVKSE200481@fpt.edu.vn, email2@fpt.edu.vn, tampm@fe.edu.vn, and hoangnt20@fe.edu.vn
+\thanks{\IEEEauthorrefmark{1}Mentors.}}
 
 \maketitle
 \thispagestyle{plain}
 
 % ---------- Abstract: toi da 250 tu, KHONG ky tu dac biet/cong thuc/footnote ----------
 \begin{abstract}
-% Goi y 5 y (tu viet bang loi cua nhom):
-% 1) Boi canh + van de  2) Phuong phap SpecRefer  3) Cach danh gia
-% 4) Ket qua chinh (so lieu that)  5) Y nghia/han che.
-TODO
+Coding agents in spec-driven development rely on multi-document specification repositories, yet unguided file search creates a costly trade-off between context completeness and token overhead. We address how to structure specification repositories so coding agents retrieve relevant context accurately at lower cost. We propose SpecRefer, a lightweight structured repository framework that separates repository structure from specification content without external databases or indexing servers. SpecRefer integrates three components: a flat metadata index mapping file paths, identifiers, and opening triggers; typed traceability links capturing dependencies, reverse dependencies, and contextual relations with short justifications in document front matter; and deterministic, role-specific traversal rules that reuse one shared graph for both task-time context retrieval and change-impact identification. Links are maintained through assisted, human-reviewed authoring backed by automated validation. To verify retrieval effectiveness, we conducted a 200-run factorial experiment across four conditions, five tasks, and two coding-agent models (claude-sonnet-5.5-medium and gemini-4-hydrogen-high) on a 242-file Markdown repository. Full SpecRefer reduced macro-averaged retrieval input tokens by 19.1\% and 41.6\% respectively across all 10 model-task pairs while preserving or improving check-question accuracy on feature implementation tasks. Component analysis showed complementary effects: the index lowered entry-discovery cost but increased excess files, whereas typed links curbed excess files while slightly lowering recall and specification-change accuracy, with 49\% to 58\% of misses lying one link away. Explicit specification structure improves retrieval economy when traversal matches task scope, though this exploratory study covers one read-only repository without evaluating editing, maintainer traversal, or billed cost.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -57,20 +54,20 @@ Currently, coding agents acquire repository context through iterative file searc
 
 Two adjacent research directions address parts of this challenge (detailed in Section~\ref{sec:related}), yet neither resolves it directly. First, structured and graph-based retrieval-augmented generation (RAG) methods organize corpora into trees or graphs~\cite{sarthi2024raptor,edge2024graphrag,wang2026graphskill}, but expanding from initial matches to neighboring nodes trades recall against precision by introducing irrelevant context~\cite{wu2026toporag,moore2026dotrag}, and automatically extracted relationships can introduce noise~\cite{zhuang2026linearrag}. Second, software traceability and change impact analysis methods establish explicit links between artifacts~\cite{aung2020traceability,chen2026tracedev,wei2026mdd}, but primarily target source code or generated system models rather than independently maintained natural-language specification repositories, and inaccurate links can degrade downstream quality~\cite{chen2026tracedev}. However, it remains unclear how specification artifacts can be explicitly connected and maintained so that coding agents can both acquire complete task-time context at controlled cost and identify affected documents during change impact analysis.
 
-To address this gap, we propose \textsc{SpecRefer}, a method for organizing and maintaining specification repositories for coding agents. \textsc{SpecRefer} combines three components: (1) a flat metadata index (\texttt{SPEC\_INDEX.md}) containing file paths, existing identifiers, and brief descriptions of artifact roles; (2) typed traceability links (\texttt{depends\_on}, \texttt{required\_by}, and \texttt{related}), each carrying a short justification (\texttt{why}), embedded within individual specification artifacts; and (3) role-specific retrieval rules that guide consumer agents (acquiring task-time context) and maintainer agents (performing change-impact identification after a specification changes). Links are authored and updated through AI-assisted, human-reviewed link maintenance backed by automated validation. We evaluate \textsc{SpecRefer} on a real Markdown-based specification repository as exploratory evidence, excluding vector-based retrieval comparisons, document format conversion, code-quality evaluation, and automatic document modification. Specifically, we investigate three research questions:
+To address this gap, we propose \textsc{SpecRefer}, a structured repository framework for organizing and maintaining specification repositories for coding agents. \textsc{SpecRefer} combines three components: (1) a flat metadata index (\texttt{SPEC\_INDEX.md}) containing file paths, existing identifiers, and brief descriptions of artifact roles; (2) typed traceability links (\texttt{depends\_on}, \texttt{required\_by}, and \texttt{related}), each carrying a short justification (\texttt{why}), embedded within individual specification artifacts; and (3) role-specific retrieval rules that guide consumer agents (acquiring task-time context) and maintainer agents (performing change-impact identification after a specification changes). Links are authored and updated through AI-assisted, human-reviewed link maintenance backed by automated validation. In parallel with proposing the framework, we construct an exploratory evaluation on a real Markdown-based specification repository to assess whether consumer agents can retrieve the right task-relevant specification files accurately and economically. Evaluating specification editing, maintainer-agent traversal, link-maintenance effort, vector-based retrieval comparisons, document format conversion, and downstream code quality remains outside the scope of this study. Specifically, we investigate three research questions:
 \begin{itemize}
-\item RQ1 (retrieval completeness and cost): Does \textsc{SpecRefer} help consumer agents retrieve task-relevant specification artifacts with lower context-related costs while maintaining answer correctness, compared with free repository exploration?
+\item RQ1 (retrieval completeness and cost): Does \textsc{SpecRefer} help consumer agents retrieve task-relevant specification artifacts with lower context-related costs (Phase-1 token usage and excess specifications) while maintaining answer correctness, compared with free repository exploration?
 \item RQ2 (component contribution): What are the individual and combined contributions of the flat metadata index and typed traceability links to retrieval completeness, answer correctness, and context-related costs?
 \item RQ3 (strengths, weaknesses, and miss origins): Where does \textsc{SpecRefer} help or hurt retrieval, and where do the specification artifacts that agents miss lie relative to the typed traceability links?
 \end{itemize}
 
 This paper makes three contributions:
 \begin{itemize}
-\item C1 (methodological): The design of \textsc{SpecRefer}, defining its flat metadata index, typed traceability links, role-specific retrieval rules, and AI-assisted, human-reviewed link maintenance rules (Section~\ref{sec:method}).
+\item C1 (framework design): The design of \textsc{SpecRefer}, a structured repository framework defining its flat metadata index, typed traceability links, role-specific retrieval rules, and AI-assisted, human-reviewed link maintenance rules (Section~\ref{sec:method}).
 \item C2 (implementation): A lightweight prototype that operationalizes \textsc{SpecRefer} on a real Markdown-based specification repository using plain Markdown, YAML front matter, Git, agent skills, and automated validation scripts without external infrastructure (Sections~\ref{sec:method} and~\ref{sec:setup}).
 \item C3 (empirical): Exploratory evidence comparing four experimental conditions on retrieval completeness, answer correctness, context-related costs, component contributions, and the origins of retrieval misses (Sections~\ref{sec:setup} and~\ref{sec:discussion}).
 \end{itemize}
-The remainder of this paper reviews related work (Section~\ref{sec:related}), presents the \textsc{SpecRefer} method (Section~\ref{sec:method}), details the experimental setup (Section~\ref{sec:setup}), reports and discusses the results together with limitations and future work (Section~\ref{sec:discussion}), and concludes the paper (Section~\ref{sec:conclusion}).
+The remainder of this paper reviews related work (Section~\ref{sec:related}), presents the \textsc{SpecRefer} framework (Section~\ref{sec:method}), details the experimental setup (Section~\ref{sec:setup}), reports and discusses the results together with limitations and future work (Section~\ref{sec:discussion}), and concludes the paper (Section~\ref{sec:conclusion}).
 
 \input{related}
 
@@ -88,7 +85,7 @@ The remainder of this paper reviews related work (Section~\ref{sec:related}), pr
 \item Bounded by design: because indiscriminate graph expansion trades recall against precision and inflates agent trajectory costs~\cite{wu2026toporag,moore2026dotrag,xiao2026trajectory}, \textsc{SpecRefer} bounds role descriptions, link justifications, contextual link counts, and traversal depth rather than imposing an arbitrary cap on the total number of required files.
 \end{itemize}
 
-The method consists of three structural and behavioral components (a flat metadata index in Section~\ref{sec:method-index}, typed traceability links in Section~\ref{sec:method-links}, and role-specific retrieval rules in Section~\ref{sec:method-rules}), supported by an AI-assisted, human-reviewed maintenance and automated validation workflow (Section~\ref{sec:method-maintenance}). The prototype packages these rules as reusable agent skills (covering index maintenance, link authoring, and role-specific traversal) paired with automated validation tools.
+The framework consists of three structural and behavioral components (a flat metadata index in Section~\ref{sec:method-index}, typed traceability links in Section~\ref{sec:method-links}, and role-specific retrieval rules in Section~\ref{sec:method-rules}), supported by an AI-assisted, human-reviewed maintenance and automated validation workflow (Section~\ref{sec:method-maintenance}). The prototype packages these rules as reusable agent skills (covering index maintenance, link authoring, and role-specific traversal) paired with automated validation tools.
 
 \subsection{Metadata Index}
 \label{sec:method-index}
@@ -240,13 +237,13 @@ To answer RQ2, we decompose the $2 \times 2$ design within each model into the m
 
 \section{Conclusion}
 \label{sec:conclusion}
-% Tom tat phat hien chinh, goi y huong nghien cuu tiep (tach tung loai link,
-% so sanh voi vector retrieval, tu dong cap nhat tai lieu).
-TODO
 
-\section*{Acknowledgment}
-% Cam on mentor. Neu co dung AI ho tro ngu phap/cau truc, ghi ro o day theo cam ket.
-TODO
+As spec-driven development matures, coding agents increasingly depend on multi-document specification repositories where unguided file exploration creates a tension between context completeness and trajectory cost. To address this challenge without external databases or indexing infrastructure, this paper proposed \textsc{SpecRefer}, a lightweight structured repository framework for organizing and maintaining Markdown specification repositories. \textsc{SpecRefer} separates repository structure from specification content by combining three components: a flat metadata index (\texttt{SPEC\_INDEX.md}) for entry-point discovery, typed YAML front matter traceability links (\texttt{depends\_on}, \texttt{required\_by}, and \texttt{related}, each justified by a concise \texttt{why} field), and deterministic, role-specific retrieval rules that reuse the same graph in opposite directions for consumer and maintainer agents, supported by AI-assisted, human-reviewed maintenance and zero-error automated validation.
+
+We operationalized \textsc{SpecRefer} on a real 242-file specification repository and evaluated its effectiveness through an exploratory $2 \times 2$ factorial study comprising 200 audited runs across five development tasks and two coding-agent models (claude-sonnet-5.5-medium and gemini-4-hydrogen-high). The empirical evidence demonstrates that explicit, lightweight structure delivers consistent retrieval-cost reductions: full \textsc{SpecRefer} achieved the largest macro-averaged Phase-1 input-token savings on both models ($19.1\%$ on claude-sonnet-5.5-medium and $41.6\%$ on gemini-4-hydrogen-high, reducing tokens in all 10 model--task pairs) while maintaining or improving downstream check-question accuracy on feature implementation tasks. Component decomposition further confirmed complementary roles: the metadata index primarily lowers entry-discovery cost (while admitting more excess files), whereas typed links curb excess files (while introducing slight recall loss and lower accuracy on broad specification-change tasks where consumer rules exclude \texttt{required\_by}). Miss-origin analysis showed that most missed artifacts already lay within one or two links of retrieved files, pointing to early stopping rather than missing links as the main bottleneck.
+
+Overall, these findings show that structuring specifications with a flat navigation index and typed, human-validated links is a practical way to improve coding-agent retrieval economy, provided that traversal direction matches the nature of the task. Future work will evaluate maintainer traversal on change-oriented requests, ablate individual link types (\texttt{depends\_on} versus \texttt{related}), benchmark \textsc{SpecRefer} against vector-based and hybrid retrieval baselines with billed cost and latency measurements, and explore automated link-update suggestions from version-control diffs across additional repositories, domains, and models.
+
 \bibliographystyle{IEEEtran}  %use this for IT
 \bibliography{Bib_references}
 
