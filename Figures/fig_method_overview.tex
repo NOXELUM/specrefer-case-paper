@@ -1,0 +1,169 @@
+% Structural overview of a SpecRefer repository (Section III-A).
+% Build:  pdflatex -output-directory=Figures Figures/fig_method_overview.tex
+% Output: Figures/fig_method_overview.pdf  (included in paper.tex via \includegraphics)
+% Fonts match IEEEtran (Times text, Courier typewriter); monochrome to match result figures.
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{courier}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+
+\newcommand{\yamlrule}{\texttt{-{}-{}-}}
+
+% Reusable file-node macro: shaded top band (front matter) + white bottom (body)
+\newcommand{\specnode}[4]{% #1=name, #2=x, #3=y, #4=label
+  \begin{scope}[shift={(#2,#3)}]
+    \fill[black!12] (-0.90, 0.14) rectangle (0.90, 0.36);
+    \fill[white]    (-0.90,-0.36) rectangle (0.90, 0.14);
+    \draw[black!75, line width=0.6pt, rounded corners=2pt] (-0.90,-0.36) rectangle (0.90,0.36);
+    \draw[black!45, line width=0.4pt] (-0.90,0.14) -- (0.90,0.14);
+    \node[font=\scriptsize\ttfamily] at (0,-0.11) {#4};
+  \end{scope}
+  \node[minimum width=1.80cm, minimum height=0.72cm, inner sep=0pt] (#1) at (#2,#3) {};
+}
+
+% Straight parallel opposite-direction arrows: depends_on + mirrored required_by
+\newcommand{\depair}[2]{% #1=from anchor, #2=to anchor
+  \draw[dep] ($(#1)!0.065cm!90:(#2)$)  -- ($(#2)!0.065cm!-90:(#1)$);
+  \draw[rev] ($(#2)!0.065cm!90:(#1)$)  -- ($(#1)!0.065cm!-90:(#2)$);
+}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=5pt,width=4pt]},
+  panel/.style={draw=black!55, rounded corners=3pt, line width=0.5pt},
+  struct/.style={draw=black!75, fill=white, rounded corners=2pt, line width=0.6pt, inner sep=3pt},
+  sec/.style={font=\scriptsize, text=black!55},
+  dep/.style={->, line width=0.7pt, black!85},
+  rev/.style={->, line width=0.6pt, black!45, dash pattern=on 3pt off 1.5pt},
+  rel/.style={line width=0.7pt, black!80, dash pattern=on 2pt off 1.5pt},
+  idxmap/.style={->, line width=0.5pt, black!45, densely dotted},
+]
+
+% ---------------- Repository container ----------------
+\draw[panel, fill=black!2] (0.0,0.0) rectangle (12.6,-8.65);
+\node[anchor=north west, font=\footnotesize\bfseries] at (0.20,-0.12)
+  {Specification repository};
+
+% ---------------- Top-left: Metadata index (III-B) ----------------
+\draw[draw=black!75, fill=white, rounded corners=2pt, line width=0.6pt]
+  (0.30,-0.65) rectangle (6.50,-4.22);
+\node[anchor=north west, font=\footnotesize] at (0.42,-0.73)
+  {Metadata index (\texttt{SPEC\_INDEX.md})};
+\node[sec, anchor=north east] at (6.38,-0.77) {III-B};
+\draw[black!45, line width=0.4pt] (0.42,-1.13) -- (6.38,-1.13);
+
+\node[anchor=north west, inner sep=0pt] at (0.45,-1.24) {%
+  \begin{minipage}{5.90cm}
+  {\tiny\color{black!65}\texttt{header:} format version, sync ref, file count}\\[3pt]
+  \tiny
+  \setlength{\tabcolsep}{1.8pt}\renewcommand{\arraystretch}{1.28}%
+  \begin{tabular}{@{}>{\ttfamily\raggedright}p{1.30cm}>{\ttfamily\raggedright}p{1.05cm}>{\raggedright\arraybackslash}p{3.30cm}@{}}
+  \textrm{\textbf{Path}} & \textrm{\textbf{IDs}} & \textbf{Role} \\
+  \hline
+  specs/A.md & SPEC-A   & <type>: <scope>. Open when <trigger>.\\
+  specs/B.md & SPEC-B   & <type>: <scope>. Open when <trigger>.\\
+  specs/C.md & C-1, C-2 & <type>: <scope>. Open when <trigger>.\\
+  \dots      & \dots    & \dots
+  \end{tabular}
+  \end{minipage}};
+
+% ---------------- Top-right: File anatomy (III-C) ----------------
+\draw[draw=black!75, fill=white, rounded corners=2pt, line width=0.6pt]
+  (6.80,-0.65) rectangle (12.30,-4.22);
+\node[anchor=north west, font=\footnotesize] at (6.92,-0.73)
+  {Specification file (\texttt{specs/A.md})};
+\node[sec, anchor=north east] at (12.18,-0.77) {III-C};
+\draw[black!45, line width=0.4pt] (6.92,-1.13) -- (12.18,-1.13);
+
+% Front matter block (shaded)
+\fill[black!10, rounded corners=1.5pt] (6.95,-1.22) rectangle (12.15,-3.38);
+\draw[black!45, line width=0.4pt, rounded corners=1.5pt] (6.95,-1.22) rectangle (12.15,-3.38);
+\node[anchor=north west, inner sep=2pt] at (7.02,-1.25) {%
+  \begin{minipage}{4.95cm}
+  \tiny\ttfamily\setlength{\baselineskip}{6.1pt}
+  \yamlrule\\
+  id: SPEC-A\\
+  links:\\
+  \hspace*{0.8em}depends\_on:\\
+  \hspace*{1.8em}- \{ref: SPEC-B, why: <rationale>\}\\
+  \hspace*{1.8em}- \{ref: SPEC-C, why: <rationale>\}\\
+  \hspace*{0.8em}required\_by: [mirrored incoming links]\\
+  \hspace*{0.8em}related:\\
+  \hspace*{1.8em}- \{ref: SPEC-R, why: <rationale>\}\\
+  \yamlrule
+  \end{minipage}};
+
+% Body block (white, untouched)
+\draw[black!45, line width=0.4pt, rounded corners=1.5pt] (6.95,-3.46) rectangle (12.15,-4.12);
+\node[anchor=north west, inner sep=2pt] at (7.02,-3.51) {%
+  \begin{minipage}{4.95cm}
+  \tiny\ttfamily\setlength{\baselineskip}{7.5pt}
+  \# SPEC-A: <title>\\
+  <Body>
+  \end{minipage}};
+
+% ---------------- Bottom: Typed inter-file link graph (III-C) ----------------
+\draw[panel, fill=white, dash pattern=on 3pt off 1.5pt] (0.30,-4.65) rectangle (12.30,-8.35);
+\node[anchor=north west, font=\scriptsize\bfseries, text=black!75] at (0.45,-4.75)
+  {Inter-file traceability graph};
+\node[sec, anchor=north east] at (12.15,-4.75) {III-C};
+
+\specnode{a}{2.20}{-6.05}{SPEC-A}
+\specnode{r}{2.20}{-7.60}{SPEC-R}
+\specnode{b}{6.30}{-5.45}{SPEC-B}
+\specnode{c}{6.30}{-7.05}{SPEC-C}
+\specnode{d}{10.40}{-5.45}{SPEC-D}
+
+% Straight parallel opposite-direction arrows: A <-> B <-> D, A <-> C
+\coordinate (a-top) at ($(a.east)+(0,0.10)$);
+\coordinate (a-bot) at ($(a.east)+(0,-0.14)$);
+\depair{a-top}{b.west}
+\depair{b.east}{d.west}
+\depair{a-bot}{c.west}
+
+% related (symmetric dashed): A -- R
+\draw[rel] (a.south) -- (r.north);
+
+% Subtle index-to-graph mapping arrow
+\draw[idxmap] (3.35,-4.22) -- (3.35,-4.65);
+
+% ---------------- Legend (right column, outside repo) ----------------
+\begin{scope}[shift={(13.05,-0.75)}]
+  \node[anchor=north west, font=\scriptsize\bfseries] at (-0.05,0.05) {Legend};
+
+  % Structure vs content
+  \fill[black!12] (0,-0.45) rectangle (0.65,-0.73);
+  \draw[black!55, line width=0.4pt] (0,-0.45) rectangle (0.65,-0.73);
+  \node[anchor=west, font=\scriptsize] at (0.75,-0.59) {YAML front matter};
+
+  \fill[white] (0,-0.95) rectangle (0.65,-1.23);
+  \draw[black!55, line width=0.4pt] (0,-0.95) rectangle (0.65,-1.23);
+  \node[anchor=west, font=\scriptsize] at (0.75,-1.09) {Markdown body};
+
+  % File node icon
+  \fill[black!12] (0,-1.48) rectangle (0.65,-1.59);
+  \fill[white]    (0,-1.59) rectangle (0.65,-1.80);
+  \draw[black!75, line width=0.6pt, rounded corners=1.5pt] (0,-1.48) rectangle (0.65,-1.80);
+  \draw[black!45, line width=0.4pt] (0,-1.59) -- (0.65,-1.59);
+  \node[anchor=west, font=\scriptsize] at (0.75,-1.64) {specification file};
+
+  % Edges
+  \draw[dep]    (0,-2.18) -- (0.65,-2.18);
+  \node[anchor=west, font=\scriptsize] at (0.75,-2.18) {\texttt{depends\_on}};
+
+  \draw[rev]    (0,-2.63) -- (0.65,-2.63);
+  \node[anchor=west, font=\scriptsize] at (0.75,-2.63) {\texttt{required\_by}};
+
+  \draw[rel]    (0,-3.08) -- (0.65,-3.08);
+  \node[anchor=west, font=\scriptsize] at (0.75,-3.08) {\texttt{related}};
+
+  \draw[idxmap] (0,-3.53) -- (0.65,-3.53);
+  \node[anchor=west, font=\scriptsize] at (0.75,-3.53) {index mapping};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
