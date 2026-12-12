@@ -85,7 +85,14 @@ The remainder of this paper reviews related work (Section~\ref{sec:related}), pr
 \item Bounded by design: because indiscriminate graph expansion trades recall against precision and inflates agent trajectory costs~\cite{wu2026toporag,moore2026dotrag,xiao2026trajectory}, \textsc{SpecRefer} bounds role descriptions, link justifications, contextual link counts, and traversal depth rather than imposing an arbitrary cap on the total number of required files.
 \end{itemize}
 
-The framework consists of three structural and behavioral components (a flat metadata index in Section~\ref{sec:method-index}, typed traceability links in Section~\ref{sec:method-links}, and role-specific retrieval rules in Section~\ref{sec:method-rules}), supported by an AI-assisted, human-reviewed maintenance and automated validation workflow (Section~\ref{sec:method-maintenance}). The prototype packages these rules as reusable agent skills (covering index maintenance, link authoring, and role-specific traversal) paired with automated validation tools.
+The framework consists of three structural and behavioral components (a flat metadata index in Section~\ref{sec:method-index}, typed traceability links in Section~\ref{sec:method-links}, and role-specific retrieval rules in Section~\ref{sec:method-rules}), supported by an AI-assisted, human-reviewed maintenance and automated validation workflow (Section~\ref{sec:method-maintenance}). Fig.~\ref{fig:method-overview} illustrates the resulting repository structure, showing how the flat metadata index, per-file YAML front matter, and typed inter-file traceability graph form a domain-agnostic structure layer separated from untouched Markdown specification bodies. The prototype packages these rules as reusable agent skills (covering index maintenance, link authoring, and role-specific traversal) paired with automated validation tools.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{Figures/fig_method_overview.pdf}
+\caption{Structure of a \textsc{SpecRefer} specification repository. A flat repository-level index (\texttt{SPEC\_INDEX.md}) maps paths, identifiers, and opening roles to individual specification files, while each file separates its YAML front matter (structure layer) from its untouched Markdown body. Typed front matter links (\texttt{depends\_on}, mirrored \texttt{required\_by}, and symmetric \texttt{related}) connect specification files into an explicit, domain-agnostic traceability graph.}
+\label{fig:method-overview}
+\end{figure}
 
 \subsection{Metadata Index}
 \label{sec:method-index}
